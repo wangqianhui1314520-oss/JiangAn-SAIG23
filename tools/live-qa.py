@@ -23,7 +23,7 @@ with sync_playwright() as pw:
   p.click('#all');p.click('[data-id="'+k+'"]')
   p.fill('#q',q);last=time.monotonic()
   with p.expect_response('**/api/ask') as r:p.click('#send')
-  p.wait_for_function("()=>/已匹配|已核对|Kimi ·|AI 服务|AI unavailable/.test(document.getElementById('notice').innerText)")
+  p.wait_for_function("()=>/已匹配|已核对|DeepSeek ·|AI 服务|AI unavailable/.test(document.getElementById('notice').innerText)")
   a=p.locator('#text').inner_text()
   refs=p.locator('#text .cite').all_inner_texts()
   islive=r.value.status==200 and r.value.json().get('engine')=='live'

@@ -36,10 +36,38 @@ with sync_playwright() as pw:
   assert p.locator('#list .stop').count()==3
   if not phone:shot('搜索银行')
   tap('[data-id=citi]');assert '花旗' in p.locator('h1').inner_text()
+  shot('花旗地图-手机' if phone else '花旗地图')
+  tap('#spotMenu');assert p.locator('.stopOption').count()==6
+  shot('六处讲解-手机' if phone else '六处讲解')
+  tap('.stopTabs button:nth-child(2)')
+  assert p.locator('.sourceCard').count()==len(sites[6]['f'])
+  p.fill('.recordSearch','女儿墙')
+  assert '1921' in p.locator('.sourceCard').first.inner_text()
+  shot('知识库-手机' if phone else '知识库')
+  tap('.sourceCard .cite');assert 'i2' in p.locator('dialog').inner_text()
+  tap('#close')
+  tap('#spotMenu');tap('.stopOption:nth-of-type(4)');p.wait_for_selector('#world')
+  p.wait_for_timeout(1200)
+  assert '1921' in p.locator('#text').inner_text()
+  shot('屋顶年份-手机' if phone else '屋顶年份')
+  if target.startswith('http'):
+   assert 'stop=4#citi' in p.url
+   p.reload();p.wait_for_selector('#spotIndex')
+   assert '1921' in p.locator('#text').inner_text()
+  for i in [4,5,0,1,2,3]:
+   tap('#spotNext');p.wait_for_timeout(770)
+   assert p.locator('#subject').inner_text()==sites[6]['stops'][i][0]
+   p.wait_for_selector('.pin[data-n="'+str(i)+'"].selected:visible',timeout=4300)
+   assert p.locator('.pin.selected:visible').count()==1
+   assert p.locator('#text .cite').count()>0
+  tap('#spotPrev');assert '钞票' in p.locator('#subject').inner_text()
+  tap('#spotExit');tap('#mapBack');p.wait_for_selector('#base')
+  print('STOPS=6 RECORD_SEARCH=OK SOURCES=OK PREV_NEXT=OK',flush=True)
   for s in sites:
    menu('#all');tap('[data-id='+s['id']+']')
    assert p.locator('h1').inner_text()==s['name'][0]
-   assert 'coordinate=wgs84' in p.locator('#navigate').get_attribute('href')
+   assert p.locator('#spotMenu').is_visible()
+   assert p.locator('a[href*="amap.com"]').count()==0
    assert p.locator('.poi[aria-pressed=true]').get_attribute('data-pin')==s['id']
    assert p.evaluate('document.documentElement.scrollWidth===innerWidth')
   tap('#extent');p.wait_for_timeout(590)
@@ -67,7 +95,7 @@ with sync_playwright() as pw:
   tap('#play');p.wait_for_function("document.querySelector('audio').currentTime>.1");tap('#play')
   tap('#enter3d');p.wait_for_selector('#world')
   p.wait_for_timeout(800);tap('.pin[data-n="1"]');assert '15.7' in p.locator('#text').inner_text()
-  if phone:tap('#handle');p.wait_for_timeout(370)
+  if phone:p.wait_for_timeout(370)
   tap('#mapBack');p.wait_for_selector('#base')
   assert not errors,errors
   print('SEARCH=3 BANKS / PICKS=10 / FAVORITE=OK / MAP-LAYERS=OK / PHOTO=OK / AUDIO=OK / 3D=OK / ERRORS=0',flush=True)

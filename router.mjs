@@ -1,6 +1,6 @@
 import data from './data.json' with {type:'json'};
 
-const MODEL='kimi-k3.1-pro',GW='https://llm.markyin.com/v1/chat/completions';
+const MODEL='deepseek-flash',GW='https://api.deepseek.com/chat/completions';
 const limits=new Map();
 function permit(client){
  const now=Date.now();
@@ -14,16 +14,16 @@ const norm=s=>s.toLowerCase().replace(/[\s.,·'’。－-]/g,'');
 // Audited candidates only. Never pass a location fix or a visitor's route to the model.
 // Each theme has at least two options, even for buildings with limited façade records.
 const topics={
- bagong:{detail:['corner','stone','wall','style','stair'],history:['name','wings','layout','brick']},
- shunfeng:{detail:['finish','historic'],history:['historic','wharf','factory']},
- yuantai:{detail:['cave','plan'],history:['reuse','batch']},
- zhan:{detail:['look','sign','study'],history:['plans','upstairs','museum']},
- august:{detail:['layout','objects','old'],history:['search','sign','expansion']},
- hsbc:{detail:['notes','volume'],history:['boycott','run','closure']},
- citi:{detail:['stamp','design','notes'],history:['strike','volume']},
- orient:{detail:['number','country'],history:['prizes','branch','end']},
- consulate:{detail:['number','street'],history:['origin','timeline','map']},
- dazhi:{detail:['canopy','tunnel','platform'],history:['hall','conversion','freight','terminus']}
+ bagong:{detail:['terrace','exhibit','courtyards','corner','stone','wall','style','stair'],history:['hotel','name','wings','layout','brick']},
+ shunfeng:{detail:['panorama','tower','finish','historic'],history:['plot','historic','wharf','factory']},
+ yuantai:{detail:['daynight','cave','plan'],history:['outpost','partners','reuse','batch']},
+ zhan:{detail:['archwindows','entry','gallery','gate','look','sign','study'],history:['plans','upstairs','museum']},
+ august:{detail:['stairs','curtains','furniture','layout','objects','old'],history:['rear','drafting','search','sign','expansion']},
+ hsbc:{detail:['colonnade','crossroad','notes','volume'],history:['reuse','neighbors','boycott','run','closure']},
+ citi:{detail:['portico','parapet','scale','facade','stamp','design','notes'],history:['architect','reuse','strike','volume']},
+ orient:{detail:['riverEdge','streetEdge','number','country'],history:['level','comprador','concession','prizes','branch','end']},
+ consulate:{detail:['flag','postcard','number','street'],history:['privateHome','relocation','noise','origin','timeline','map']},
+ dazhi:{detail:['towers','booking','oldPhoto','canopy','tunnel','platform'],history:['railName','engineers','hall','conversion','freight','terminus']}
 };
 const guideCache=new Map(); // At most 10 buildings x 2 themes per deployed worker instance.
 const guideBrief='你是随行导游的资料选择员。仅从备选条目选出最契合主题、最适合现场听的一条，优先选具体、有画面感、不需要额外背景的细节。不得编写或补充任何讲解，不得使用外部知识。仅返回 JSON 对象 {"pick":[0]}，数组必须恰好包含一个备选条目的整数序号，从 0 开始。';
@@ -45,7 +45,7 @@ async function guidePick(body,b,client,key){
 }
 
 export async function api(req,env,client){
- const url=new URL(req.url),key=env.MARKYIN_API_KEY;
+ const url=new URL(req.url),key=env.DEEPSEEK_API_KEY;
  if(url.pathname==='/api/status'&&req.method==='GET')return send({model:MODEL,configured:!!key});
  if(!['/api/ask','/api/guide'].includes(url.pathname)||req.method!=='POST')return send({error:'route'},404);
  if(!key)return send({error:'offline'},503);
@@ -67,7 +67,7 @@ export async function api(req,env,client){
  return selectRecords(key,active,q,pool,brief)
 }
 async function selectRecords(key,active,q,pool,brief,cacheKey){
- const payload={model:MODEL,stream:false,max_tokens:1050,messages:[{role:'system',content:brief},{role:'user',content:JSON.stringify({current:active.name[0],question:q,records:pool.map((x,i)=>i+' '+x.text)})}]};
+ const payload={model:MODEL,stream:false,thinking:{type:"disabled"},response_format:{type:"json_object"},temperature:0,max_tokens:160,messages:[{role:'system',content:brief},{role:'user',content:JSON.stringify({current:active.name[0],question:q,records:pool.map((x,i)=>i+' '+x.text)})}]};
  const start=Date.now();let phase='connect';
  const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),28000);
  try{

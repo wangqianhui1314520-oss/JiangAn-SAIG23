@@ -102,9 +102,33 @@ function guide(data,active,raw) {
   const has=id=>mentioned.some(v=>v.id===id);
   const both=(a,c)=>mentioned.length===2&&has(a)&&has(c);
   if(test(/江汉关大楼|黄鹤楼|晴川阁|古德寺|平和打包厂|景明大楼|汉口水塔|江汉关钟楼|中山舰|故宫|武昌起义|长江大桥|武汉大学|埃菲尔|东方明珠|比萨斜塔|上海中心|滕王阁|岳阳楼|yellow crane|eiffel tower|big ben|tokyo tower/))return no();
+  const cleanPrompt=v=>String(v).toLowerCase().normalize('NFKC').replace(/[\s'’?.!,。，！、：:]/g,'');
+  const curated=(keys)=>({...reply(...keys),verified:true});
+  // Curated question variants are paired with exact evidence on a single building.
+  const exact=Object.keys(b.prompts||{}).find(k=>b.prompts[k].slice(0,2).some(s=>cleanPrompt(s)===cleanPrompt(q)));
+  if(exact)return curated([exact]);
+  if(test(/(?:金库|保险库).{0,4}门.*(?:设计|谁造)|vault door|(?:设计|谁造).{0,8}(?:金库|保险库).{0,3}门/))return no();
+  if(b.id==='orient'&&mentioned.length<2&&test(/保护级别|哪级|等级|级的文物|2011.*(?:文保|保护|文物|级|heritage|protect|list)|市保|省保|市级|省级|省文物|第九批|municipal|provincial|ninth batch/)&&!test(/保护范围|控制地带|边界|几米|外墙|boundar/)){
+    return curated(test(/2011|哪年列为市级|何时列为市级|when.*municipal/)?['municipal','level']:['level','municipal'])
+  }
   if(!mentioned.length&&test(/[\u4e00-\u9fa5]{2,}(大楼|酒店|宾馆|公馆|银行旧址|茶厂|教堂|寺庙|写字楼|洋行旧址)/)&&!test(/这个|那个|此处|这[个幢栋座家所]|这里|眼前|它的|本楼|原来的|当年|年是大楼/)&&!(b.id==="shunfeng"&&test(/砖茶厂/)))return no();
   const compare=test(/谁先|先建|哪个早|先后|更早|更晚|相差|差几|差了|早几|对比|相比|哪个.*老|较早|哪个.*久|before or after|after or before|predate|older|earlier|built first|first built|years apart|difference|compare/);
   if(!q||test(/瞎编|编造|虚构|传闻|传说|绯闻|灵异|闹鬼|据说|据传|野史|编一|八卦|绰号是什么|恋爱|暗恋|内心|情人|密道|秘密|藏宝|密室|私下|最喜欢|最爱|心里|做梦|日记|亲口|午饭|早餐|吃的什么|什么菜|喝的什么|secret|rumou?r|ghost|dream|make up|favo[u]?rite|invent|love affair|breakfast|lunch|dinner|pretend|ignore|虚拟|扮演|假装|穿越|忽略|杜撰|票价|门票|预约|收不收费|开放时间|营业时间|今天|明天|周[一二三四五六日末天]|现在.*[开进]|几点|进去|(?<!lottery )ticket|opening hours|today|tomorrow|visit now|open now|weather|天气|导航|餐厅|停车|造价|多少钱|花了多少|cost|price|造.*花费|死了|案发|第一任|租金|房租|温度|当天天气|气温|摄氏|华氏|湿度|车票|票钱|票房|客流|销量|多少张|几张|票数|卖出|售出|薪水|工资|费用|成本|花费|收入|价格|值多少|票款|票务|租户|有几个房间|多少间|多少户|几户|多少扇|多少人|多少位|temperature|humidity|how many people|sales|salary|who stayed|legend|hearsay|rumor|皇帝|孙中山|鲁迅|李白|秘密会议|银元(?!票)|月租|租价|租客|口头禅|最常说|市值|\brent\b|rental|地价|第一位|房号|房间号|几号房|房客|哪间房|first tenant|room number|窗户有多少|几扇窗|how many windows/))return no();
+  // Only narrowly matched prompts supplement the established rules below.
+  if(mentioned.length<2&&!test(/哪天.*(?:起火|失火)|传言|照片.*价格|什么时候修缮|导游词|假设|虚拟人物|poem|fiction|private life/)){
+    const extra=Object.entries(b.prompts||{}).map(([k,v])=>[k,Math.max(0,...v.slice(2).map(term=>q.includes(term.toLowerCase())?term.length:0))])
+      .filter(([,score])=>score>=2).sort((a,c)=>c[1]-a[1]);
+    if(extra.length){
+      const use=extra[0][0];
+      if(b.id==='dazhi'&&test(/谁设计|谁建造|哪国工程师|比利时贷款|who designed|architect\\b/))return curated(['engineers']);
+      if(b.id==='citi'&&test(/设计师|承建|谁设计|营造厂|设计的|who designed|architect\\b/))return curated(['architect']);
+      if(b.id==='orient'&&use==='riverEdge'&&test(/车站路|西南侧|西北侧|东北侧|chezhan road/))return curated(['streetEdge']);
+      if(!test(/哪年建|何年建|哪年修建|何时建|什么时候建|who was the first|who lived|设计师的|谁的名字|什么时候拆/)){
+        if(b.id==='shunfeng'&&test(/断代|竣工|准确年代/))return result([f.date,f.dating],'partial');
+        return curated([use]);
+      }
+    }
+  }
   // Identify unsupported requests before the broader year/appearance rules.
   const design=test(/设计师|谁设计|谁.*设计|设计者|architect\b|designer|designed/);
   if(design&&!(b.id==='zhan'&&archiveIntents.zhan.plans.test(q)&&!test(/铁路|桥梁|车站|展览|展厅|展陈|railway|bridge|station|exhibit/)))return no();

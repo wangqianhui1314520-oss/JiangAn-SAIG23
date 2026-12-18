@@ -55,8 +55,8 @@ h1.long{font-size:23px;letter-spacing:0}
 .actions{display:flex;align-items:center;gap:10px;padding-bottom:17px;border-bottom:1px solid #edf0f6;margin-bottom:16px}
 .actions button,.actions a{display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:600;height:42px;border-radius:11px;white-space:nowrap}
 #enter3d{background:var(--blue);color:#fff;flex:1.2}
-#navigate{background:#edf3ff;color:var(--blue);flex:1.1}#navigate:hover{background:#dde9ff}
-#navigate svg{fill:var(--blue);width:17px;height:17px}
+#spotMenu{background:#edf3ff;color:var(--blue);flex:1.1}#spotMenu:hover{background:#dde9ff}
+#spotMenu svg{width:17px;height:17px}
 #fav,#share{font-size:12px;font-weight:500;color:#42516a;flex-direction:column;gap:3px;line-height:15px;min-width:36px}
 #fav:hover,#share:hover{color:var(--blue)}#fav[aria-pressed=true] svg,.stop>svg{color:#f6a000;fill:#ffb620}
 .sound{height:51px;border-radius:12px;display:flex;align-items:center;background:linear-gradient(110deg,#e9f1ff,#f3f7ff);gap:10px;padding:0 13px 0 10px;color:#285dbd}

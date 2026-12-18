@@ -30,6 +30,7 @@ with sync_playwright() as w:
   def snap(name):
    p.wait_for_timeout(560);p.screenshot(path=str(folder/(('phone-' if phone else 'desktop-')+name+'.png')))
   def status():return p.locator('#guideBar').inner_text().replace('\n',' / ')
+  if not real:p.route('**/api/guide',lambda r:r.fulfill(status=503,json={'error':'offline'}))
   res=p.goto(target,wait_until='domcontentloaded',timeout=55000)
   print('page',res.status,'geo_policy',p.evaluate("document.featurePolicy?.allowsFeature('geolocation')"),flush=True)
   p.wait_for_selector('#guideStart')
@@ -44,7 +45,7 @@ with sync_playwright() as w:
   p.wait_for_function("played.includes('audio/bagong-zh.mp3')",timeout=18000)
   if phone and real:
    p.wait_for_function("document.querySelector('#guideExtra').textContent.includes('AI 选讲')",timeout=35500)
-   print('PUBLIC KIMI',p.locator('#guideExtra').text_content(),flush=True)
+   print('PUBLIC DEEPSEEK',p.locator('#guideExtra').text_content(),flush=True)
   snap('live')
   print('arrived',status(),p.evaluate('played'),req,flush=True)
   assert p.evaluate("played.filter(x=>x.endsWith('bagong-zh.mp3')).length===1")

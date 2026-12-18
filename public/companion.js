@@ -65,7 +65,7 @@
    [...opts.children].forEach((n,i)=>n.setAttribute('aria-pressed',choices[i]===theme));
    note.textContent=t('开启后，位置只在本机判断，不保存轨迹。','Location is processed on this device. No route is stored. ')+
     (theme==='audio'?t('仅播放原声讲解，不自动请求 AI。','Recorded stories only. No automatic AI requests.'):
-    t('每站听完原声，Kimi 再选一条有出处的资料加讲。自动选讲只发送建筑编号和主题。','After each story Kimi picks a sourced detail. Only the building ID and topic are sent for selection.'))
+    t('每站听完原声，DeepSeek 再选一条有出处的资料加讲。自动选讲只发送建筑编号和主题。','After each story DeepSeek picks a sourced detail. Only the building ID and topic are sent for selection.'))
   }
   themes().forEach((s,i)=>opts.append(button('theme-'+choices[i],s,'',()=>{theme=choices[i];describe()})));
   describe();

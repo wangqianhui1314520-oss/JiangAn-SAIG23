@@ -21,6 +21,7 @@ with sync_playwright() as pw:
  window.WalkTest=1;
  document.addEventListener('playing',e=>log.push(e.target.getAttribute('src')),true)
  })()""")
+ page.route('**/api/guide',lambda r:r.fulfill(status=503,json={'error':'offline'}))
  page.goto(url)
  page.evaluate("""()=>{
  window.go=(id,accuracy=5,age=0)=>{

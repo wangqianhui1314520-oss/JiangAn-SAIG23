@@ -112,4 +112,30 @@ run('BOUNDARIES',[
  {id:'august',q:'小提琴的拍卖价格是多少？',expect:[]},
  {id:'orient',q:'Was there an interest rate on prize savings?',expect:[]}
 ]);
+for(const [i,lang] of ['ZH','EN'].entries()){
+ const probes=data.buildings.flatMap(b=>Object.entries(b.prompts).map(([k,p])=>({id:b.id,q:p[i],expect:[k]})));
+ run('ADDED_'+lang,probes);
+}
+run('TIMELINE',[
+ {id:'orient',q:'东方汇理银行现在是市保还是省保？',expect:['level','municipal']},
+ {id:'orient',q:'2011 年是什么级别的文保？',expect:['municipal']},
+ {id:'orient',q:'Was this designated at provincial level?',expect:['level']},
+ {id:'citi',q:'保险库门的设计师是谁？',expect:[]},
+ {id:'citi',q:'哪家营造厂施工的？',expect:['architect']},
+ {id:'dazhi',q:'站房有几个塔堡？',expect:['towers']},
+ {id:'zhan',q:'正门前的石台阶有什么特色？',expect:['entry']},
+ {id:'august',q:'窗帘为什么放下？',expect:['curtains']},
+ {id:'consulate',q:'红砖楼从前是私宅吗？',expect:['privateHome']},
+ {id:'shunfeng',q:'顺丰茶栈的外墙是水泥拉毛吗？',expect:['finish']},
+ {id:'yuantai',q:'五峰和这里有什么关系？',expect:['outpost']},
+ {id:'hsbc',q:'大柱子是什么风格？',expect:['colonnade']},
+ {id:'bagong',q:'这两处天井后来怎么用了？',expect:['courtyards']}
+]);
+for(const b of data.buildings){
+ assert.equal(b.stops.length,6);
+ assert.equal(new Set(b.stops.map(p=>p[2])).size,6);
+ assert.equal(new Set(b.stops.map(p=>p[3].join(','))).size,6);
+ for(const [zh,en,k,pt] of b.stops)assert(zh&&en&&data.refs[b.f[k]?.[2]]&&pt.length===3&&pt.every(Number.isFinite),k);
+}
+console.log('STOPS='+data.buildings.reduce((n,b)=>n+b.stops.length,0)+' UNIQUE_PER_BUILDING=6');
 if(failures)process.exitCode=1;

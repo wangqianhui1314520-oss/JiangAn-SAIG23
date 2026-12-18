@@ -39,7 +39,7 @@ with sync_playwright() as pw:
   assert p.locator('h1').inner_text()==b['name'][0]
   p.wait_for_timeout(200)
   assert p.locator('#world').count()==1
-  for n in range(3):
+  for n in range(6):
    pin='.pin[data-n="'+str(n)+'"]'
    p.locator(pin).wait_for(state='visible')
    name=p.locator(pin).get_attribute('title')
@@ -70,9 +70,9 @@ with sync_playwright() as pw:
   assert raw[:4]==b'glTF' and int.from_bytes(raw[8:12],'little')==len(raw)
   j=json.loads(raw[20:20+int.from_bytes(raw[12:16],'little')])
   assert len(j['meshes'])>=2
-  print(b['id'],'pins=3 tracks=2 photo=ok glb='+str(len(raw)),flush=True)
+  print(b['id'],'pins=6 tracks=2 photo=ok glb='+str(len(raw)),flush=True)
   click('#close')
- click('#archive');assert len(p.locator('.entry').all())==27;click('#close')
+ click('#archive');assert len(p.locator('.entry').all())==len(data['sources']);click('#close')
  p.set_viewport_size({'width':390,'height':844})
  click('#menu');click('#all');click('[data-id="yuantai"]');click('#menu');click('#lang')
  p.evaluate('window.scrollTo(0,0)');shot('06-手机')
@@ -81,9 +81,10 @@ with sync_playwright() as pw:
   click('#menu');click('#all');click('[data-id="'+b['id']+'"]')
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
   p.wait_for_timeout(90)
-  assert p.locator('.pin:visible').count()>0
+  p.wait_for_function("document.querySelectorAll('.pin:not([hidden])').length===6")
+  if b['id']=='hsbc':shot('07-汇丰全景')
  assert not errors,errors
- print('10 distinct GLBs / 30 hotspots / 20 audio playbacks / 27 links / mobile layout / 0 page errors',flush=True)
+ print('10 distinct GLBs / 60 hotspots / 20 audio playbacks / '+str(len(data['sources']))+' links / mobile layout / 0 page errors',flush=True)
  browser.close()
 with zipfile.ZipFile(out/'models.zip','w',zipfile.ZIP_DEFLATED) as z:
  for f in models.glob('*.glb'):z.write(f,f.name)

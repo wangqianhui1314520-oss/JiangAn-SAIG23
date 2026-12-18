@@ -9,12 +9,15 @@ let calls=0,upstream,reply;
 globalThis.fetch=async (_,options)=>{
  calls++;
  const payload=JSON.parse(options.body);
- assert.equal(payload.model,'kimi-k3.1-pro');
+ assert.equal(payload.model,'deepseek-flash');
+ assert.equal(_,'https://api.deepseek.com/chat/completions');
+ assert.equal(payload.thinking.type,'disabled');
+ assert.equal(payload.response_format.type,'json_object');
  upstream=JSON.parse(payload.messages[1].content);
  assert.deepEqual(Object.keys(upstream).sort(),['current','question','records']);
  return Response.json({choices:[{finish_reason:'stop',message:{content:JSON.stringify(reply)}}]});
 };
-function call(body,{route='guide',client='validation',env={MARKYIN_API_KEY:key}}={}){
+function call(body,{route='guide',client='validation',env={DEEPSEEK_API_KEY:key}}={}){
  const req=new Request('https://local.invalid/api/'+route,{
   method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)
  });

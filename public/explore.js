@@ -6,6 +6,7 @@ const isMobile=()=>matchMedia('(max-width:760px)').matches;
 const map=createAtlas({root:$('atlas'),places:list,select:i=>{if(i===idx&&!$('sheet').hidden&&$('directory').hidden)scene(true);else openPlace(i)}});
 function params(){
  const p=new URLSearchParams();if(en)p.set('lang','en');if(viewing)p.set('view','3d');
+ if(viewing&&Number.isInteger(answer?.spot))p.set('stop',answer.spot+1);
  return p.size?'?'+p:''
 }
 function updateURL(){
@@ -36,11 +37,7 @@ function refreshPlace(){
  $('showPhoto').title=PHOTOS[b.id].commons.credit;
  $('peek').querySelector('img').src='iso/'+b.id+'.webp';
  $('peek').querySelector('span').textContent=b.name[en];
- const nav=$('navigate');nav.href='https://uri.amap.com/marker?position='+CENTRES[b.id].join(',')+'&coordinate=wgs84&name='+encodeURIComponent(b.name[0]+t('（导览参考点）',' (approx.)'))+'&src=jianganwalk&callnative=1';
- nav.title=t('在高德地图中查看大致位置，入口以现场为准','Open approximate location in Amap');nav.ariaLabel=nav.title;
- nav.querySelector('span').textContent=t('高德地图','Amap');
  $('badge').ariaLabel=tag+t(' · 查阅出处',' · Source');
- nav.onclick=()=>say(t('高德地图将显示参考点，请核对现场入口','Approximate pin. Check the entrance on site.'));
  $('stepList').title=t('查看全部建筑','All places');
  if(wasEn!==en){map.lang(en,en?tags:names);wasEn=en}
  if(selected!==idx){map.setActive(idx,!viewing);selected=idx}
@@ -139,7 +136,7 @@ for(let i=0;i<54;i++){
 }
 function loadModel(){
  if(!viewing)return;
- const b=bld();if(V&&modelId!==b.id){V.load(b.id,pins[idx].map(r=>r[en]));modelId=b.id}
+ const b=bld();if(V&&modelId!==b.id){V.load(b.id,pins[idx].map(r=>r[en]),pins[idx].map(r=>r[3]));modelId=b.id}
  if(!V)$('viewport').style.background='center/cover url(thumb/'+b.id+'.jpg)';
 }
 function initScene(){
@@ -149,6 +146,7 @@ function initScene(){
  return viewerWait
 }
 async function scene(on){
+ if(!on&&Number.isInteger(answer?.spot))story();
  endList();hideNav();toggleInfo(true);expandSheet(false);
  if($('stage').classList.contains('expand'))$('full').click();
  viewing=on;document.body.classList.toggle('model',on);
@@ -161,8 +159,7 @@ async function scene(on){
    try{
     hint(t('正在载入 3D…','Loading 3D…'));await initScene();
     if(!viewing||V)return;
-    V=JiangAn.viewer($('viewport'),point);loadModel();
-    hint(t('拖动旋转 · 双指缩放 · 点标记看细节','Drag to orbit · Pinch to zoom · Tap a marker'),3800);
+    V=JiangAn.viewer($('viewport'),point);loadModel();hint('',0);
    }catch{
     V=null;$('viewport').replaceChildren();loadModel();
     for(let k of ['light','walk','auto','in','out','home'])$(k).disabled=true;
@@ -177,8 +174,12 @@ addEventListener('hashchange',()=>{
  let n=list.findIndex(p=>p.id===location.hash.slice(1));
  if(n>=0&&n!==idx)openPlace(n)
 });
-const firstScene=new URLSearchParams(location.search).get('view')==='3d';
+const initialQuery=new URLSearchParams(location.search),firstScene=initialQuery.get('view')==='3d',firstStop=Number(initialQuery.get('stop'))-1,firstId=bld().id;
 localize();choose(idx);map.focus(true);
-if(firstScene)scene(true);
+if(firstScene)scene(true).then(()=>{
+ if(viewing&&bld().id===firstId&&Number.isInteger(firstStop)&&bld().stops[firstStop]){
+   if(V)V.go(firstStop,true);else point(firstStop)
+ }
+});
 $('track').onclick=()=>$('play').click();
 if(location.protocol!=='file:')fetch('/api/status').then(r=>r.json()).then(j=>{isLive=!!j.configured;live()}).catch(()=>{});

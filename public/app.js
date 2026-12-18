@@ -31,18 +31,7 @@ function icon(x,n){x.querySelector('svg')?.remove();x.insertAdjacentHTML('afterb
 document.querySelectorAll('[data-i]').forEach(x=>icon(x,x.dataset.i));
 const names=['巴公房子','顺丰茶栈','源泰洋行','詹天佑故居','八七会议会址','汇丰银行','花旗银行','东方汇理银行','美国领事馆','大智门车站'];
 const tags=['Bagong','Shunfeng','Yuantai','Zhan’s Home','August 7th','HSBC','Citibank','Indochine','US Consulate','Dazhimen'];
-const pins=[
- [['转角尖阁','Corner room','corner'],['红砖修缮','Brickwork','brick'],['木门新生','Old doors','door']],
- [['三楼阳台','Balcony','look'],['照片与断代','Dating','dating'],['整体保护','Preservation','protect']],
- [['洋行旧事','Tea trading','use'],['楼的年代','Construction','built'],['地下金库','The vault','basement']],
- [['老虎窗','Dormer','look'],['门楣题字','Inscription','sign'],['楼上生活','Upstairs','upstairs']],
- [['会址在哪里','Meeting room','floor'],['三层的用途','Upper floor','layout'],['纪念馆开馆','Public opening','opened']],
- [['建楼年代','Construction','built'],['分行初设','First branch','branch'],['银两票','Banknotes','notes']],
- [['两座银行','Two banks','compare'],['建筑群','Designation','group'],['钞票图案','Design','design']],
- [['外廊与一楼','Ground floor','use'],['支行来历','The branch','branch'],['相邻门牌','Addresses','number']],
- [['圆拱外窗','Arched windows','look'],['馆址沿革','Origins','origin'],['楼的高度','Height','size']],
- [['候车厅','Station hall','hall'],['地下通道','Passage','tunnel'],['车站启用','Opening','built']]
-];
+const pins=DATA.buildings.map(b=>b.stops);
 const list=DATA.buildings,dialog=one('dialog'),audio=one('audio'),field=$('q'),area=$('contents');
 let en=location.search.includes('lang=en')?1:0,idx=Math.max(0,list.findIndex(b=>b.id===location.hash.slice(1))),answer=null,question='',stamp=0,pending=null,isLive=false,night=false,V=null,speaking=false,listening=false,timer=null;
 const t=(z,e)=>en?e:z,bld=()=>list[idx],num=i=>String(i+1).padStart(2,'0'),notice=v=>$('notice').textContent=v;
@@ -57,7 +46,7 @@ $('close').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog){let r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom||e.clientY<r.top)dialog.close()}};
 function cite(r){const n=el('button',r);n.className='cite';n.title=DATA.refs[r];n.onclick=()=>refs([r]);return n}
 function refs(ids){
- popup(ids?t('这段故事的依据','Sources for this passage'):t('史料库 · 27 个查证入口','Archive · 27 source links'));
+ popup(ids?t('这段故事的依据','Sources for this passage'):t('史料库 · '+Object.keys(DATA.sources).length+' 个查证入口','Archive · '+Object.keys(DATA.sources).length+' source links'));
  if(!ids)area.append(el('p',t('点句末编号可直达对应来源。地方志标注印刷页码；同一卷的不同页分别列出。','References point to original Chinese sources, including individually indexed gazetteer pages.')));
  for(let id of ids||Object.keys(DATA.sources)){
   let [title,by,date,url]=DATA.sources[id[0]],n=el('div');n.className='entry';n.append(el('strong',id+'  ·  '+title),el('p',by+'  /  '+date));
@@ -88,17 +77,17 @@ $('photo').onclick=()=>{
 $('share').onclick=()=>{
  popup(t('扫码漫游','Open on another device'));let x=el('img');x.width=225;x.alt='QR';
  x.src='qr.png';x.onerror=()=>x.hidden=true;
- area.append(x,el('p',t('扫码进入十栋建筑总览。复制下方链接，可直接进入当前建筑。','Scan to start exploring or copy the link to this building.')));
+ area.append(x,el('p',t('扫码进入十栋建筑总览。复制下方链接可直达当前建筑或讲解点。','Scan to start exploring or copy a direct link to this building or stop.')));
  let url='https://jiangan-walk-3d.wangqianhui1314520.chatgpt.site/'+params()+'#'+bld().id;
  let box=el('input');box.readOnly=true;box.value=url;box.onclick=()=>box.select();let btn=el('button',t('复制链接','Copy link'));btn.onclick=async()=>{try{await navigator.clipboard.writeText(url);btn.textContent=t('已复制','Copied')}catch{box.select()}};
  area.append(box,btn)
 };
 $('mark').onclick=$('help').onclick=()=>{
  popup(t('如何漫游','Exploring the street'));
- [['拖动与缩放','Orbit and zoom','拖动建筑旋转，滚轮或双指缩放。点击红色热点或楼体，靠近查看并听取相关讲解。','Drag to rotate, pinch or scroll to zoom. Select a marker or tap the façade to find a story.'],['街上漫步','Street view','按住左下摇杆或使用 WASD 行走，拖动画面转头。再按一次漫步可回到全景。','Use the joystick or WASD to walk and drag to look around. Tap Walk again to return.'],['模型与史料','About the models','外观参考公开照片与文字，体量、色彩、背面和街道均为示意，非测绘或室内复原。史实以引用原文为准。','Photo-informed exterior models, not surveys. Colour, dimensions, unseen sides and surroundings are interpretive.'],['问答与语音','Questions & voice','点发送后，问题文字和相关资料将交给 Kimi 匹配。页面只展示资料库原句。麦克风使用浏览器听写服务，请核对文字后发送。','Kimi matches your question to sourced records. Dictation uses the browser speech service; confirm text before sending.']].forEach(a=>area.append(el('strong',a[en]),el('p',a[en+2])));
+ [['拖动与缩放','Orbit and zoom','拖动建筑旋转，滚轮或双指缩放。点击编号或楼体，靠近查看。点「讲解点」查看全部六处，点「朗读」听单条讲解。','Drag or pinch to explore. Pick a number or open Stops to find all six stories. Select Read to listen.'],['街上漫步','Street view','按住左下摇杆或使用 WASD 行走，拖动画面转头。再按一次漫步可回到全景。','Use the joystick or WASD to walk and drag to look around. Tap Walk again to return.'],['模型与史料','About the models','外观参考公开照片与文字，体量、色彩、背面和街道均为示意，非测绘或室内复原。史实以引用原文为准。','Photo-informed exterior models, not surveys. Colour, dimensions, unseen sides and surroundings are interpretive.'],['问答与语音','Questions & voice','点发送后，问题文字和相关资料将交给 DeepSeek 匹配。页面只展示资料库原句。麦克风使用浏览器听写服务，请核对文字后发送。','DeepSeek matches your question to sourced records. Dictation uses the browser speech service; confirm text before sending.']].forEach(a=>area.append(el('strong',a[en]),el('p',a[en+2])));
  if(V){let x=el('button',t('下载当前建筑模型 · GLB','Download building · GLB'));x.id='export3d';x.onclick=async()=>{x.disabled=true;try{await V.download()}finally{x.disabled=false}};area.append(x)}
 };
-function live(){text('state',isLive?'Kimi K3.1 Pro':t('本地资料库','Local archive'));$('state').className=isLive?'live':''}
+function live(){text('state',isLive?'DeepSeek V4.1 Flash':t('本地资料库','Local archive'));$('state').className=isLive?'live':''}
 function station(){
  const b=bld();$('number').replaceChildren(el('b',num(idx)),el('span',' / 10'));
  one('h1').textContent=b.name[en];one('h1').className=b.name[en].length>8?'long':'';
@@ -120,6 +109,11 @@ function localize(){
  aria('light',t(night?'切换日景':'切换夜景',night?'Day':'Dusk'));live();V?.labels(pins[idx].map(r=>r[en]))
 }
 function paint(){
+ const n=answer?.spot,active=Number.isInteger(n)&&viewing;
+ if(viewing)updateURL();
+ $('spotBar').hidden=!active;$('stage').classList.toggle('focused',active);$('sheet').classList.toggle('atStop',active);
+ if(active){question=pins[idx][n][en];text('spotIndex',num(n)+' / '+num(pins[idx].length-1)+'　'+question)}
+
  const out=$('text');out.replaceChildren();text('subject',question||t('建筑故事','Building story'));
  if(answer?.walk)out.append(el('p',answer.walk[en]));
  for(let row of rows())out.append(row[en]+' ',cite(row[2]),' ');
@@ -134,15 +128,19 @@ function paint(){
 }
 function resetVoice(){audio.pause();WalkVoice.stop();notice('')}
 function cancel(){hint('',0);stamp++;pending?.abort();pending=null;resetVoice()}
-function story(){cancel();answer=null;question='';paint()}
+function story(){if(viewing&&Number.isInteger(answer?.spot))V?.reset();cancel();answer=null;question='';paint()}
 $('back').onclick=()=>{story();V?.reset()};
 function choose(i){
  cancel();idx=i;answer=null;question='';field.value='';station();paint();loadModel();
 }
 function point(i){
  cancel();let p=pins[idx][i],row=bld().f[p[2]];
- answer={rows:[row],state:'ok'};question=p[en];paint();hint(row[en],6500);
- if($('stage').classList.contains('expand'))read();else if(isMobile())expandSheet(true)
+ answer={rows:[row],state:'ok',spot:i};question=p[en];
+ const full=$('stage').classList.contains('expand');
+ if(!full){toggleInfo(true);expandSheet(false)}
+ paint();
+ if(full){hint(row[en],9500);read()}
+
 }
 function read(){
  if(speaking){WalkVoice.stop();return}
@@ -172,7 +170,7 @@ function showResult(r,q){
  question=q;answer=r;localize();station();paint();if(isMobile())expandSheet(true)
 }
 async function ask(q){
- if(!q.trim())return;cancel();let my=stamp;
+ if(!q.trim())return;if(viewing&&Number.isInteger(answer?.spot))V?.reset();cancel();let my=stamp;
  field.value='';field.blur();q=q.trim();
  if(/[\u3400-\u9fff]/.test(q))en=0;else if(/[a-z]{2}/i.test(q))en=1;
  const walk=window.Companion?.nearby(q);
@@ -183,7 +181,7 @@ async function ask(q){
  showResult(interim,q);
  if(!online){notice(t('离线 · 本地资料匹配','Offline · local lookup'));window.Companion?.answerReady();return}
  if(interim.state==='pending')text('text',t('正在对照已收录史料…','Checking the archive…'));
- notice(t('Kimi 正在核对资料…','Kimi is checking the sources…'));
+ notice(t('DeepSeek 正在核对资料…','DeepSeek is checking the sources…'));
  pending=new AbortController();let controller=pending,deadline=setTimeout(()=>controller.abort(),33000);
  try{
   let r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:active.id,question:q}),signal:controller.signal});
@@ -191,10 +189,11 @@ async function ask(q){
   if(!r.ok||!Array.isArray(j.picks)||j.engine!=='live')throw Error();
   const found=j.picks.map(x=>list.find(b=>b.id===x.id)?.f[x.key]).filter((r,i)=>r&&r[2]===j.picks[i].ref);
   // Never let a positive semantic match turn a private speculation into a sourced fact.
-  if(quick.state==='unknown'&&/编造|虚构|扮演|杜撰|假装|八卦|私下|最喜欢|口头禅|早餐|忽略|去年今日|invent|pretend|ignore|breakfast|favo[u]?rite|rumou?r|ghost/i.test(q))found.length=0;
+  if(quick.state==='unknown'&&/vault door|金库门|保险库门|编造|虚构|扮演|杜撰|假装|八卦|私下|最喜欢|口头禅|早餐|忽略|去年今日|invent|pretend|ignore|breakfast|favo[u]?rite|rumou?r|ghost/i.test(q))found.length=0;
   const conflict=quick.state==='partial'||found.some(r=>r[2]==='L2'||r[2]==='D7');
   let result={id:quick.id,rows:[],state:'unknown'};
-  if(quick.state==='clarify'&&found.length===0)result=quick;
+  if(quick.verified)result=quick;
+  else if(quick.state==='clarify'&&found.length===0)result=quick;
   else if(quick.state==='partial')result=quick;
   else if(found.length>0){
    const combined=quick.state==='ok'&&quick.rows.some(r=>found.includes(r))?[...new Set([...quick.rows,...found])]:found;
@@ -202,7 +201,7 @@ async function ask(q){
    result={id:j.picks.every(p=>p.id===j.picks[0].id)?j.picks[0].id:quick.id,rows:distinct,state:conflict?'partial':'ok'};
   }
   isLive=true;showResult(result,q);
-  notice((result.state==='unknown'?t('Kimi 已核对 · ','Kimi · '):t('Kimi 已匹配 · ','Kimi · '))+(j.elapsed/1000).toFixed(1)+' s');
+  notice((result.state==='unknown'?t('DeepSeek 已核对 · ','DeepSeek · '):t('DeepSeek 已匹配 · ','DeepSeek · '))+(j.elapsed/1000).toFixed(1)+' s');
  }catch(e){
   if(my!==stamp)return;showResult(quick,q);notice(t('AI 服务暂未响应，已转本地资料匹配。','AI unavailable. Using local records.'));
  }finally{clearTimeout(deadline);if(my===stamp){pending=null;window.Companion?.answerReady()}}

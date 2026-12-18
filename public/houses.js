@@ -75,7 +75,7 @@ export function houses(id,k){
   box(0,3.28,14.79,2.88,.14,1.28,iron);roof(0,3.37,14.72,2.96,1.39,.4,'#405e58');
   steps(0,14.1,2.75,.22,2);
   box(0,16.44,-6.82,10.2,1.61,9.9,'brick');roof(0,17.29,-6.82,10.54,10.19,1.21,'tiles');
-  return {w:30,h:20.6,d:28,pins:[[0,13.7,14.2],[9.1,8.75,.0],[0,2.4,14.78]],yaw:.48}
+  return {w:30,h:20.6,d:28,yaw:.48}
  }
  if(id==='shunfeng'){
   const w=11.6,d=16.2,ivory='#e4dfd4',grey='#bcb8af',trim='#f6eee1',red='#5a362c';
@@ -114,7 +114,7 @@ export function houses(id,k){
   box(-1.3,12.4,-.7,7.86,2.95,13.96,grey);
   wall(-1.3,-.7,0,()=>sides(7.86,13.96,(span,index)=>row(index%2?4:2,span/(index%2?4:2),x=>win(x,11.52,0,2.19,1.83,{trim:ivory,frame:iron}))));
   for(let h of [13.87,14.05])box(-1.3,h,-.7,8.24,.16,14.46,'#7a796e');
-  return {w:12.1,d:19,h:14.3,pins:[[-2.93,7.75,9.9],[-.85,12.79,6.6],[3,4.68,10.1]],yaw:.54}
+  return {w:12.1,d:19,h:14.3,yaw:.54}
  }
  if(id==='yuantai'){
   const w=21.8,d=12,g='#aaa99f',p='#eee7d2',r='#692e26';
@@ -153,7 +153,7 @@ export function houses(id,k){
   box(-9.35,12.16,-4.22,3.8,2.33,3.72,g);
   wall(-9.35,-4.22,0,()=>sides(3.8,3.72,()=>{for(let x of [-.57,.57])win(x,11.54,.03,.64,1.33,{arch:true,trim:p,frame:r})}));
   roof(-9.35,13.45,-4.22,4.14,4.18,2.91,'tiles');
-  return {w:22.4,d:15.6,h:16.4,pins:[[0,2.56,6.65],[7.29,9.18,6.42],[4.67,.85,6.31]],yaw:-.51}
+  return {w:22.4,d:15.6,h:16.4,yaw:-.51}
  }
  if(id==='zhan'){
   const w=14.4,d=11.5,white='#f6f2e6';
@@ -187,7 +187,7 @@ export function houses(id,k){
   box(0,10.21,6.52,2.59,1.99,2.48,white);tri(0,11.21,6.52,2.99,.82,2.57,'#614839');tri(0,11.21,7.83,2.54,.58,.11,white);
   win(0,9.48,7.79,1.15,1.45,{trim:white,frame:iron});
   steps(0,7.61,3.28,.94,6);
-  return {w:18.7,h:13,d:18,pins:[[0,10.29,7.95],[0,4.84,8],[5.62,6.65,7.65]],yaw:.21}
+  return {w:18.7,h:13,d:18,yaw:.21}
  }
  if(id==='august'){
   const w=30,d=12,yellow='#dfae67',sand='#f1c688',dark='#292525';
@@ -222,7 +222,7 @@ export function houses(id,k){
   box(0,4.36,6.55,4.36,1.16,.21,'#a4281c');box(0,3.55,6.78,4,.26,1.64,snow);
   for(let x of [-1.62,1.62])column(x,.27,7.31,3.18,.18,snow);
   steps(0,6.24,3,.27,2);
-  return {w,d:15,h:14.4,pins:[[-5.43,6.31,7.07],[5.86,10.5,7.06],[0,2.53,6.41]],yaw:.29}
+  return {w,d:15,h:14.4,yaw:.29}
  }
  return grand(id,k)
 }

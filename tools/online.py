@@ -1,4 +1,4 @@
-"""Public smoke test, including a single live Kimi call."""
+"""Public smoke test, including a single live DeepSeek call."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parent.parent
@@ -22,12 +22,12 @@ with sync_playwright() as pw:
  p.wait_for_timeout(1150);print('WebGL',p.locator('h1').inner_text(),flush=True)
  p.tap('.pin[data-n="1"]');p.wait_for_timeout(600)
  assert '15.7' in p.locator('#text').inner_text()
- p.tap('#handle');p.wait_for_timeout(430)
+ p.wait_for_timeout(430)
  p.tap('#mapBack')
  p.tap('#q');p.wait_for_timeout(350);p.fill('#q','这座老火车站地下联通各站台的通道有多长？')
  with p.expect_response('**/api/ask',timeout=45000) as response:p.tap('#send')
  p.wait_for_timeout(650)
- print('KIMI',response.value.status,response.value.text()[:220],flush=True)
+ print('DEEPSEEK',response.value.status,response.value.text()[:220],flush=True)
  print(p.locator('#notice').inner_text(),p.locator('#text').inner_text(),flush=True)
  assert response.value.status==200 and '15.7' in p.locator('#text').inner_text() and 'X2' in p.locator('#text').inner_text()
  p.screenshot(path=str(out/'公网问答.png'))

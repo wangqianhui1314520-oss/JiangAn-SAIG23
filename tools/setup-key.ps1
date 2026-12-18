@@ -6,5 +6,5 @@ $folder= Join-Path $env:LOCALAPPDATA 'JiangAnWalk'
 $key=Read-Host 'Server key (hidden)' -AsSecureString
 if ($key.Length -lt 16) { throw 'Missing key' }
 $secure=$key | ConvertFrom-SecureString
-[IO.File]::WriteAllText((Join-Path $folder 'server.dpapi'),$secure)
+[IO.File]::WriteAllText((Join-Path $folder 'deepseek.dpapi'),$secure)
 Write-Output 'Stored for current Windows user only (DPAPI).'

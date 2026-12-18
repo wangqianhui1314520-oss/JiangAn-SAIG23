@@ -40,15 +40,17 @@ export function viewer(host,select){
   for(let l of lamps)l.visible=on;lightMaterials(on);renderer.shadowMap.needsUpdate=true;paint()
  }
  function dispose(g){if(!g)return;scene.remove(g);g.traverse(m=>m.geometry?.dispose())}
- function rebuild(name,labels){
+ function rebuild(name,labels,anchors){
   id=name;dispose(building);dispose(street);for(let l of lamps)scene.remove(l);lamps=[];
   let k=kit(52);info=houses(name,k);building=k.finish();scene.add(building);
   const lampsAt=town(k,info,name);street=k.finish();scene.add(street);
   for(let pos of lampsAt){let l=new T.PointLight('#ffbf73',34,11);l.position.set(...pos);lamps.push(l);scene.add(l)}
-  for(let m of markers)m.el.remove();
-  markers=info.pins.map((p,i)=>{
+  for(let m of markers){m.el.remove();m.line.remove()}
+  markers=anchors.map((p,i)=>{
     let el=document.createElement('button');el.className='pin';el.dataset.n=i;el.title=labels[i];el.setAttribute('aria-label',labels[i]);el.innerHTML='<em></em><span></span>';el.lastChild.textContent=labels[i];el.onclick=()=>go(i,true);host.append(el);
-    return {el,p:new Vec(...p)}
+    el.firstChild.textContent=String(i+1);
+    const line=document.createElement('i');line.setAttribute('aria-hidden','true');line.className='stopLine';host.prepend(line);
+    return {el,line,p:new Vec(...p)}
   });
   day(night);resize(true);reset(true);seq++;
  }
@@ -68,14 +70,16 @@ export function viewer(host,select){
   const a=info.yaw??.38;const w=info.w,d=info.d;
   const needW=(w*Math.cos(a)+d*Math.abs(Math.sin(a)))*(id==='bagong'?.8:1);
   let r=Math.max(info.h*1.38,needW*1.18/camera.aspect)/(.65)+d*.39;
-  r=Math.min(108,r);scale=r;
+  // Long street fronts need a wider initial view on portrait screens.
+  r=Math.min(153,r);scale=r;
   controls.maxDistance=Math.max(99,r);controls.minDistance=Math.min(w,d)*.31;
   const pos=new Vec(target.x+Math.sin(a)*r,target.y+r*.195,Math.cos(a)*r);
   view(pos,target.clone(),instant)
  }
  function go(i,emit){
   mode(false);focus=i;const p=markers[i].p.clone();
-  const n=id==='bagong'&&i===1?new Vec(.87,.04,.57):new Vec(.21,.08,1);
+  const angle=id==='bagong'&&p.x>3?.945:id==='yuantai'?-.24:.19;
+  const n=new Vec(Math.sin(angle),p.y>info.h*.74?.21:.08,Math.cos(angle));
   view(p.clone().addScaledVector(n,Math.max(10,info.h*.72)),p);
   if(emit)select(i)
  }
@@ -112,7 +116,7 @@ export function viewer(host,select){
   const b=canvas.getBoundingClientRect();pt.set((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2);ray.setFromCamera(pt,camera);
   const hit=ray.intersectObject(building,true)[0];
   if(hit){let p=hit.point;let best=markers.map(m=>m.p.distanceTo(p));let i=best.indexOf(Math.min(...best));
-   if(p.z<0||best[i]>info.h*.65){focus=-1;view(p.clone().lerp(camera.position,.39),p);select(i)}
+   if(p.z<0||best[i]>info.h*.65){focus=-1;view(p.clone().lerp(camera.position,.39),p)}
    else go(i,true)}
  });
  const joy=document.getElementById('joy');
@@ -129,12 +133,40 @@ export function viewer(host,select){
   if(tween){let u=clamp((now-tween.start)/670,0,1);u=u*u*(3-2*u);camera.position.lerpVectors(tween.from,tween.to,u);controls.target.lerpVectors(tween.a,tween.b,u);if(u>=1)tween=null;dirty=true}
   if(walking)move(dt);else if(auto||dirty)controls.update(dt);
   if(!dirty&&!auto)return;dirty=false;
+  // Keep the foreground facade clear even at portrait overview distances.
+  scene.fog.near=Math.max(58,camera.position.length()-32);
+  scene.fog.far=scene.fog.near+117;
   sky.position.copy(camera.position);renderer.render(scene,camera);
   const w=host.clientWidth,h=host.clientHeight;
+  // Screen-space separation for narrow phones. A thin leader still ends at
+  // the projected position on the mesh when a pin has to move.
+  const placed=[],small=w<600,space=small?37:43;
+  const avoid=Array.from(document.querySelectorAll('#stage .left,#stage .right,#stage .zoom,#stage .tools,#spotBar')).filter(e=>e.offsetWidth).map(e=>{
+    const r=e.getBoundingClientRect(),box=host.getBoundingClientRect();return [r.x-box.x,r.y-box.y,r.width,r.height]
+  });
   markers.forEach((m,i)=>{
     const p=m.p.clone().project(camera),x=(1+p.x)*w/2,y=(1-p.y)*h/2;
-    m.el.hidden=walking||camera.position.z<info.d/2-.1||p.z>1||p.z<0||x<12||x>w-15||y<20||y>h-64||(focus>=0&&focus!==i);
-    m.el.classList.toggle('selected',focus===i);m.el.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)'
+    m.el.hidden=walking||(focus<0&&camera.position.z<info.d/2-.1)||p.z>1||p.z<0||x<-5||x>w+5||y<0||y>h||(focus>=0&&focus!==i);
+    m.line.hidden=true;
+    if(m.el.hidden)return;
+    let X=x,Y=y;
+    const clear=(a,b)=>(focus!==i||Math.hypot(a-x,b-y)>48)&&a>19&&a<w-19&&b>19&&b<h-24&&
+      !placed.some(([u,v])=>Math.hypot(a-u,b-v)<space)&&
+      !avoid.some(([u,v,w,h])=>a>=u-19&&a<=u+w+19&&b>=v-19&&b<=v+h+19);
+    if(!clear(x,y)){
+     let ok=false;
+     for(let r=8;r<=132&&!ok;r+=6)for(let j=0;j<24;j++){
+       const a=x+Math.cos((j-6)*Math.PI/12)*r,b=y+Math.sin((j-6)*Math.PI/12)*r;
+       if(clear(a,b)){X=a;Y=b;ok=true;break}
+     }
+     if(ok){
+       m.line.hidden=false;m.line.style.width=Math.hypot(Y-y,X-x)+'px';
+       m.line.style.transform='translate('+x+'px,'+y+'px) rotate('+Math.atan2(Y-y,X-x)+'rad)'
+     }
+    }
+    placed.push([X,Y]);
+    m.el.classList.toggle('selected',focus===i);m.el.style.transform='translate('+X+'px,'+Y+'px) translate(-50%,-50%)'
+
   })
  }
  requestAnimationFrame(tick);

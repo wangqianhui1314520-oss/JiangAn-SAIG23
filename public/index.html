@@ -4,10 +4,11 @@
 <title>江岸听街 · 建筑导览地图</title><meta name="theme-color" content="#f6f9ff">
 <link rel="icon" href="brand.svg" type="image/svg+xml">
 <link href="street.css" rel="stylesheet"><link href="responsive.css" rel="stylesheet">
-<link href="companion.css" rel="stylesheet">
+<link href="stops.css" rel="stylesheet"><link href="companion.css" rel="stylesheet">
 <script src="catalog.js" defer></script><script src="guide.js" defer></script><script src="voice.js" defer></script>
 <script src="atlas.js" defer></script><script src="map.js" defer></script><script src="app.js" defer></script><script src="explore.js" defer></script>
 <script src="proximity.js" defer></script><script src="companion.js" defer></script>
+<script src="stops.js" defer></script>
 </head>
 <body>
 <main>
@@ -33,8 +34,14 @@
  <div class="left"><button id="mapBack" data-i="map"><span data-t="返回地图|Map"></span></button><button id="light" data-i="sun"></button><button id="photo" data-i="image" data-a="实景对照|Photograph"></button></div>
  <div class="right"><button id="full" data-i="full" data-a="全屏|Full screen"></button><button id="help" data-i="help" data-a="操作说明与模型下载|Help & download"></button></div>
  <div class="zoom"><button id="in" data-i="plus" data-a="放大|Zoom in"></button><button id="out" data-i="minus" data-a="缩小|Zoom out"></button><button id="home" data-i="reset" data-a="复位|Reset"></button></div>
- <div id="joy"><i></i></div><div id="hint"></div>
- <div class="tools"><button id="walk" data-i="walk"><span data-t="街上漫步|Walk"></span></button><button id="auto" data-i="orbit"><span data-t="环绕|Orbit"></span></button></div>
+ <div id="spotBar" hidden>
+   <button id="spotPrev" data-i="prev" data-a="前一个讲解点|Previous stop"></button>
+   <button id="spotIndex"></button>
+   <button id="spotNext" data-i="next" data-a="下一个讲解点|Next stop"></button>
+   <button id="spotExit" data-i="x" data-a="返回建筑全景|Show whole building"></button>
+  </div>
+  <div id="joy"><i></i></div><div id="hint"></div>
+ <div class="tools"><button id="walk" data-i="walk"><span data-t="街上漫步|Walk"></span></button><button id="stageSpots" data-i="directory" aria-haspopup="dialog"><span data-t="讲解点|Stops"></span></button><button id="auto" data-i="orbit"><span data-t="环绕|Orbit"></span></button></div>
  <button id="mark" data-t="3D 示意复原|3D interpretation"></button>
 </div>
 </main>
@@ -80,7 +87,7 @@
    <div class="address" data-i="pin"><span id="place"></span></div>
    <div class="actions">
     <button id="enter3d" data-i="cube"><span>3D 漫游</span></button>
-    <a id="navigate" data-i="nav" href="#" target="_blank" rel="noopener noreferrer"><span data-t="高德地图|Amap"></span></a>
+    <button id="spotMenu" data-i="directory" aria-haspopup="dialog"><span data-t="讲解点|Stops"></span><b>6</b></button>
     <button id="fav" data-i="star"><span></span></button>
     <button id="share" data-i="share"><span data-t="分享|Share"></span></button>
    </div>

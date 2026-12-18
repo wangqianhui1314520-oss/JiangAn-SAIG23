@@ -1,13 +1,13 @@
-# Offline bilingual guides. Run from any working directory with Windows PowerShell or pwsh.
+# Offline bilingual guides. Run from any working directory with PowerShell 7 (pwsh).
 [CmdletBinding()]
-param()
+param([string]$Building='')
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Speech
 $encoder = (Get-Command ffmpeg.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
 $root = Split-Path -Parent $PSScriptRoot
-$data = Get-Content -LiteralPath (Join-Path $root 'data.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+$data = Get-Content -LiteralPath (Join-Path $root 'data.json') -Raw -Encoding UTF8 | ConvertFrom-Json -AsHashtable
 $outDir = Join-Path $root 'public/audio'
 $voices = [ordered]@{zh = 'Microsoft Huihui Desktop'; en = 'Microsoft Zira Desktop'}
 $seen = @{}
@@ -15,6 +15,7 @@ $seen = @{}
 # Validate all IDs and both language tracks before touching existing output.
 if ($data.buildings -isnot [array] -or !$data.buildings.Count) { throw 'Expected a non-empty buildings array.' }
 $tracks = foreach ($b in $data.buildings) {
+    if ($Building -and $b.id -cne $Building) { continue }
     if ($b.id -isnot [string] -or $b.id -cnotmatch '\A[A-Za-z][A-Za-z0-9_-]{0,63}\z') {
         throw 'Invalid building ID. Use ASCII letters, digits, hyphens or underscores; start with a letter.'
     }
