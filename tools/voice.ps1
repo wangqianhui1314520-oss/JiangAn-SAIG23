@@ -8,7 +8,7 @@ Add-Type -AssemblyName System.Speech
 $encoder = (Get-Command ffmpeg.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
 $root = Split-Path -Parent $PSScriptRoot
 $data = Get-Content -LiteralPath (Join-Path $root 'data.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-$outDir = Join-Path $root 'audio'
+$outDir = Join-Path $root 'public/audio'
 $voices = [ordered]@{zh = 'Microsoft Huihui Desktop'; en = 'Microsoft Zira Desktop'}
 $seen = @{}
 

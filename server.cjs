@@ -33,6 +33,10 @@ const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=
    if(req.method==='HEAD')return res.end();
    fs.createReadStream(file,{start,end:stop}).pipe(res)
   }catch{if(!res.headersSent)end(500);else res.destroy()}
- }).listen(port,'127.0.0.1',()=>console.log('Local: http://127.0.0.1:'+port+'     Kimi configured: '+!!key));
+ }).listen(port,'127.0.0.1',()=>{
+  const local='http://127.0.0.1:'+port+'/';
+  console.log('Local: '+local+'     Kimi configured: '+!!key);
+  if(process.platform==='win32'&&process.argv.includes('--open'))cp.execFile('rundll32.exe',['url.dll,FileProtocolHandler',local],{windowsHide:true},()=>{});
+ });
 })();
 

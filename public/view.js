@@ -66,7 +66,7 @@ export function viewer(host,select){
   mode(false);focus=-1;
   target.set(id==='bagong'?2.64:0,info.h*.438,0);
   const a=info.yaw??.38;const w=info.w,d=info.d;
-  const needW=(w*Math.cos(a)+d*Math.sin(a))*(id==='bagong'?.8:1);
+  const needW=(w*Math.cos(a)+d*Math.abs(Math.sin(a)))*(id==='bagong'?.8:1);
   let r=Math.max(info.h*1.38,needW*1.18/camera.aspect)/(.65)+d*.39;
   r=Math.min(108,r);scale=r;
   controls.maxDistance=Math.max(99,r);controls.minDistance=Math.min(w,d)*.31;

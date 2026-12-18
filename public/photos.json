@@ -1,20 +1,20 @@
 {
   "bagong": {
-    "src": "",
+    "src": "photos/bagong.jpg",
     "url": "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml#:~:text=112%E5%B2%81%E7%9A%84%E5%B7%B4%E5%85%AC%E6%88%BF%E5%AD%90%E6%95%B4%E4%BD%93%E6%80%A7%E4%BF%AE%E7%BC%AE%E5%B7%A5%E7%A8%8B%E5%B7%B2%E6%8E%A5%E8%BF%91%E5%AE%8C%E5%B7%A5",
     "credit": "刘斌摄 · 长江日报 / 武汉市政府 · 仅链接原文",
     "title": "巴公房子 · 修缮接近完工时的街景（首图）",
     "licenseUrl": "",
     "features": "两翼红砖楼在街口收拢，弧形阳台、木窗和小圆顶围着转角层层展开。",
     "commons": {
-      "url": "https://commons.wikimedia.org/wiki/File:20240622_Banov_Mansion_01.jpg",
+      "url": "https://commons.wikimedia.org/wiki/File:20240622_Banov_Mansion_02.jpg",
       "credit": "Windmemories · Wikimedia Commons · CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/20240622_Banov_Mansion_01.jpg/960px-20240622_Banov_Mansion_01.jpg"
+      "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/20240622_Banov_Mansion_02.jpg/960px-20240622_Banov_Mansion_02.jpg"
     }
   },
   "shunfeng": {
-    "src": "",
+    "src": "photos/shunfeng.jpg",
     "url": "https://wlj.wuhan.gov.cn/whly/wbsy/202112/t20211227_1882211.shtml#:~:text=%E9%A1%BA%E4%B8%B0%E8%8C%B6%E6%A0%88%E6%97%A7%E5%9D%80",
     "credit": "武汉市文化和旅游局 · 仅链接原文",
     "title": "顺丰茶栈旧址 · 洞庭街外观（第 1 图）",
@@ -28,7 +28,7 @@
     }
   },
   "yuantai": {
-    "src": "",
+    "src": "photos/yuantai.jpg",
     "url": "https://wlj.wuhan.gov.cn/whly/wbsy/202112/t20211227_1882211.shtml#:~:text=%E7%AC%AC%E5%85%AB%E6%89%B9%E5%85%AC%E5%B8%83%E5%90%8E",
     "credit": "武汉市文化和旅游局 · 仅链接原文",
     "title": "源泰洋行旧址 · 临街外观（第 3 图，文末）",
@@ -42,7 +42,7 @@
     }
   },
   "zhan": {
-    "src": "",
+    "src": "photos/zhan.jpg",
     "url": "https://hbwh.wenming.cn/sense_wh/201606/t20160629_2658101.html#:~:text=%E8%A9%B9%E5%A4%A9%E4%BD%91%E6%95%85%E5%B1%85%E2%80%94%E2%80%94%E4%BF%9D%E5%AD%98%E5%AE%8C%E5%A5%BD%E5%AF%B9%E5%A4%96%E5%BC%80%E6%94%BE",
     "credit": "武汉文明网 · 仅链接原文",
     "title": "武汉詹天佑故居 · 洞庭街外观（首图）",
@@ -56,7 +56,7 @@
     }
   },
   "august": {
-    "src": "",
+    "src": "photos/august.jpg",
     "url": "https://www.wuhan.gov.cn/sy/whyw/202210/t20221006_2052277.shtml#:~:text=%E9%97%AD%E9%A6%863%E4%B8%AA%E6%9C%88%E8%BF%9B%E8%A1%8C%E4%BF%9D%E6%8A%A4%E4%BF%AE%E7%BC%AE%E7%9A%84%E5%85%AB%E4%B8%83%E4%BC%9A%E8%AE%AE%E4%BC%9A%E5%9D%80%E7%BA%AA%E5%BF%B5%E9%A6%86%E6%81%A2%E5%A4%8D%E5%BC%80%E6%94%BE",
     "credit": "长江日报 / 武汉市政府 · 仅链接原文",
     "title": "八七会议会址纪念馆 · 恢复开放报道配图",
@@ -70,7 +70,7 @@
     }
   },
   "hsbc": {
-    "src": "",
+    "src": "photos/hsbc.jpg",
     "url": "https://www.whda.org.cn/dawh/whjy/202512/t20251223_2699300.shtml#:~:text=%E8%8B%B1%E5%9B%BD%E6%B1%87%E4%B8%B0%E9%93%B6%E8%A1%8C",
     "credit": "武汉市档案馆 · 仅链接原文",
     "title": "汉口汇丰银行 · 临江立面（首图）",
@@ -84,7 +84,7 @@
     }
   },
   "citi": {
-    "src": "",
+    "src": "photos/citi.jpg",
     "url": "https://www.whda.org.cn/dawh/whjy/202512/t20251223_2699307.shtml#:~:text=%E7%BE%8E%E5%9B%BD%E8%8A%B1%E6%97%97%E9%93%B6%E8%A1%8C%2C%E8%8B%B1%E6%96%87%E5%90%8D%E7%BA%BD%E7%BA%A6%E5%B7%9E%E7%AB%8B%E9%93%B6%E8%A1%8C",
     "credit": "武汉市档案馆 · 仅链接原文",
     "title": "汉口花旗银行 · 青岛路口外观（第 2 图）",
@@ -98,7 +98,7 @@
     }
   },
   "orient": {
-    "src": "",
+    "src": "photos/orient.jpg",
     "url": "https://www.whda.org.cn/dawh/whjy/202512/t20251223_2699311.shtml#:~:text=%E6%B3%95%E5%9B%BD%E4%B8%9C%E6%96%B9%E6%B1%87%E7%90%86%E9%93%B6%E8%A1%8C%E2%80%94%E2%80%94%E6%B1%89%E5%8F%A3%E5%8D%B0%E5%BA%A6%E6%94%AF%E9%82%A3%E9%93%B6%E8%A1%8C%E6%97%A7%E5%9D%80",
     "credit": "武汉市档案馆 · 仅链接原文",
     "title": "东方汇理银行 · 沿江大道 171 号（第 2 图）",
@@ -112,7 +112,7 @@
     }
   },
   "consulate": {
-    "src": "",
+    "src": "photos/consulate.jpg",
     "url": "https://www.whzx.gov.cn/zxzl/wsl/whwszl/202307/P020240126551516139360.pdf#page=62",
     "credit": "田联申、陈朝军摄 · 武汉市政协《武汉文史资料》 · 仅链接原文",
     "title": "汉口美国领事馆 · 街角今昔对照（PDF 第 62 页）",
@@ -126,7 +126,7 @@
     }
   },
   "dazhi": {
-    "src": "",
+    "src": "photos/dazhi.jpg",
     "url": "https://www.1911museum.cn/view_2912.html#:~:text=%E5%A4%A7%E6%99%BA%E9%97%A8%E7%81%AB%E8%BD%A6%E7%AB%99%EF%BC%8C%E5%8F%88%E5%90%8D%E4%BA%AC%E6%B1%89%E7%81%AB%E8%BD%A6%E7%AB%99",
     "credit": "辛亥革命博物院 · 仅链接原文",
     "title": "大智门火车站 · 候车厅外观（首图）",

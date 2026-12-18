@@ -54,6 +54,10 @@ with sync_playwright() as pw:
    click('#play');assert p.evaluate("document.querySelector('audio').paused")
   click('#lang');click('#photo')
   assert 'https:' in p.locator('#contents a').first.get_attribute('href')
+  p.wait_for_function("document.querySelector('#contents img').naturalWidth>=330")
+  if b['id']=='bagong':shot('08-实景对照')
+  click('.comparison button:nth-child(2)')
+  p.wait_for_function("document.querySelector('#contents img').src.startsWith('data:image/') && document.querySelector('#contents img').naturalWidth>100")
   click('#close');click('#help')
   with p.expect_download() as dl:
    click('#export3d')

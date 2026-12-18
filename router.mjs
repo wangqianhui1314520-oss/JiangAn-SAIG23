@@ -1,5 +1,5 @@
 import data from './data.json' with {type:'json'};
-import photos from './public/photos.json' with {type:'json'};
+
 const MODEL='kimi-k3.1-pro',GW='https://llm.markyin.com/v1/chat/completions';
 const limits=new Map();
 function permit(client){
@@ -12,25 +12,6 @@ const send=(body,status=200)=>Response.json(body,{status,headers:{'cache-control
 const norm=s=>s.toLowerCase().replace(/[\s.,·'’。－-]/g,'');
 export async function api(req,env,client){
  const url=new URL(req.url),key=env.MARKYIN_API_KEY;
- // Only the ten known, openly licensed images. No arbitrary fetch URLs or API credentials.
- if(req.method==='GET'&&url.pathname.startsWith('/api/photo/')){
-  const name=url.pathname.slice(11);
-  const entry=Object.hasOwn(photos,name)&&photos[name].commons;
-  if(!entry||!entry.thumb.startsWith('https://thumb.wikimedia.org/wikipedia/commons/thumb/'))return send({error:'photo'},404);
-  try{
-   const cache=globalThis.caches?.default, cached=await cache?.match(req); if(cached)return cached;
-   const ct=new AbortController(),tm=setTimeout(()=>ct.abort(),11000);
-   try{
-    const photo=await fetch(entry.thumb,{headers:{'User-Agent':'JiangAnHeritageWalk/2.0 (https://jiangan-walk-3d.wangqianhui1314520.chatgpt.site; photo credits in app)'},redirect:'manual',signal:ct.signal});
-    const mime=photo.headers.get('content-type')||'';
-    if(!photo.ok||!mime.startsWith('image/')||Number(photo.headers.get('content-length'))>5000000)return send({error:'photo',status:photo.status},404);
-    const img=await photo.arrayBuffer();
-    if(img.byteLength>5000000)return send({error:'size'},404);
-    const r=new Response(img,{headers:{'content-type':mime,'Cache-Control':'public,max-age=86400','x-content-type-options':'nosniff'}});
-    if(cache)await cache.put(req,r.clone()).catch(()=>{});return r
-   }finally{clearTimeout(tm)}
-  }catch{return send({error:'source_offline'},503)}
- }
  if(url.pathname==='/api/status'&&req.method==='GET')return send({model:MODEL,configured:!!key});
  if(url.pathname!=='/api/ask'||req.method!=='POST')return send({error:'route'},404);
  if(!key)return send({error:'offline'},503);

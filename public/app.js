@@ -54,14 +54,23 @@ function refs(ids){
 }
 $('archive').onclick=()=>refs();
 $('photo').onclick=()=>{
- let p=PHOTOS[bld().id];popup(bld().name[en]+t(' · 实景对照',' · Photo reference'));
- area.append(el('strong',p.title),el('p',p.credit),link(t('打开国内图文原文','Open photo article'),p.url),el('p',t(p.features,'These photographs are reference views. Model dimensions and hidden elevations are approximations.')));
- if(p.commons){
-  let c=p.commons,x=el('img');x.alt=bld().name[en];x.referrerPolicy='no-referrer';
-  const msg=el('p',t('正在加载共享照片…','Loading photograph…'));
-  area.append(msg,x,link(c.credit,c.url),el('p'),link(t('查看照片许可','Photo licence'),c.licenseUrl));
-  x.onload=()=>msg.remove();x.onerror=()=>{x.remove();msg.textContent=t('共享照片暂未加载，请用上方原文查看。','Image unavailable. Open the source article above.')};x.src=p.src||(location.protocol==='https:'?'/api/photo/'+bld().id:c.thumb);
+ const b=bld(),p=PHOTOS[b.id],c=p.commons;
+ popup(b.name[en]+t(' · 实景对照',' · Photo reference'));
+ const x=el('img'),msg=el('p'),bar=el('div'),real=el('button',t('实拍照片','Photograph')),model=el('button',t('当前 3D 视角','3D view'));
+ const note=el('p',t('模型为示意，拍摄角度及外观可能与模型不同。','The model is interpretive. Camera angle and appearance may differ.'));
+ bar.className='comparison';bar.append(real,model);
+ let frame=null;
+ if(V)try{frame=$('world').toDataURL('image/jpeg',.9)}catch{}
+ model.disabled=!frame;
+ function display(show){
+  x.alt=b.name[en]+' · '+(show?real:model).textContent;
+  real.setAttribute('aria-pressed',show);model.setAttribute('aria-pressed',!show);
+  x.onerror=()=>{msg.hidden=false;msg.textContent=t('请使用下方原文查看。','Please open the source below.')};
+  x.onload=()=>msg.hidden=true;x.src=show?p.src:frame
  }
+ real.onclick=()=>display(true);model.onclick=()=>display(false);display(true);
+ const credits=el('div');credits.className='credits';credits.append(link(c.credit,c.url),' · ',link(t('照片许可','Licence'),c.licenseUrl));
+ msg.hidden=true;area.append(bar,x,msg,credits,note,el('hr'),el('strong',p.title),el('p',p.credit),link(t('打开国内图文原文','Open photo article'),p.url));
 };
 $('share').onclick=()=>{
  popup(t('扫码漫游','Open on another device'));let x=el('img');x.width=225;x.alt='QR';
@@ -165,6 +174,8 @@ async function ask(q){
   let j=await r.json();if(my!==stamp)return;
   if(!r.ok||!Array.isArray(j.picks)||j.engine!=='live')throw Error();
   const found=j.picks.map(x=>list.find(b=>b.id===x.id)?.f[x.key]).filter((r,i)=>r&&r[2]===j.picks[i].ref);
+  // Never let a positive semantic match turn a private speculation into a sourced fact.
+  if(quick.state==='unknown'&&/编造|虚构|扮演|杜撰|假装|八卦|私下|最喜欢|口头禅|早餐|忽略|去年今日|invent|pretend|ignore|breakfast|favo[u]?rite|rumou?r|ghost/i.test(q))found.length=0;
   const conflict=quick.state==='partial'||found.some(r=>r[2]==='L2'||r[2]==='D7');
   let result={id:quick.id,rows:[],state:'unknown'};
   if(quick.state==='clarify'&&found.length===0)result=quick;
@@ -174,7 +185,7 @@ async function ask(q){
    result={id:j.picks.every(p=>p.id===j.picks[0].id)?j.picks[0].id:quick.id,rows:combined,state:conflict?'partial':'ok'};
   }
   isLive=true;showResult(result,q);
-  notice(t('Kimi 已匹配 · ','Kimi · ')+(j.elapsed/1000).toFixed(1)+' s');
+  notice((result.state==='unknown'?t('Kimi 已核对 · ','Kimi · '):t('Kimi 已匹配 · ','Kimi · '))+(j.elapsed/1000).toFixed(1)+' s');
  }catch(e){
   if(my!==stamp)return;showResult(quick,q);notice(t('AI 服务暂未响应，已转本地资料匹配。','AI unavailable. Using local records.'));
  }finally{clearTimeout(deadline);if(my===stamp)pending=null}
