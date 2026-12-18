@@ -60,7 +60,7 @@ $('photo').onclick=()=>{
   let c=p.commons,x=el('img');x.alt=bld().name[en];x.referrerPolicy='no-referrer';
   const msg=el('p',t('正在加载共享照片…','Loading photograph…'));
   area.append(msg,x,link(c.credit,c.url),el('p'),link(t('查看照片许可','Photo licence'),c.licenseUrl));
-  x.onload=()=>msg.remove();x.onerror=()=>{x.remove();msg.textContent=t('共享照片暂未加载，请用上方原文查看。','Image unavailable. Open the source article above.')};x.src=p.src||c.thumb;
+  x.onload=()=>msg.remove();x.onerror=()=>{x.remove();msg.textContent=t('共享照片暂未加载，请用上方原文查看。','Image unavailable. Open the source article above.')};x.src=p.src||(location.protocol==='https:'?'/api/photo/'+bld().id:c.thumb);
  }
 };
 $('share').onclick=()=>{
