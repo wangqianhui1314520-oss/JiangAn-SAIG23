@@ -1,0 +1,15 @@
+{
+  "name": "jiangan-heritage-walk",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.cjs",
+    "build": "node tools/build.cjs",
+    "test": "node tools/test.cjs"
+  },
+  "devDependencies": {
+    "three": "0.180.0",
+    "esbuild": "0.25.11",
+    "qrcode": "1.5.4"
+  }
+}

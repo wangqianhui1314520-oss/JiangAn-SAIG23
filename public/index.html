@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>江岸听街 · 汉口建筑漫游</title><meta name="theme-color" content="#faf9f3">
+<link rel="icon" href="data:,">
+<link href="street.css" rel="stylesheet">
+<script src="catalog.js" defer></script><script src="guide.js" defer></script><script src="voice.js" defer></script><script src="scene.js" defer></script><script src="app.js" defer></script></head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 29V15L22 4l19 11v14M1 16 22 3l21 13M10 28V17m6 10V17m6 10V17m6 10V17m6 11V17M6 15h32M2 33q5-3 10 0t10 0 10 0 10 0M2 38q5-3 10 0t10 0 10 0 10 0"/></svg>
+ <b>江岸听街<small>JIANG'AN AUDIO WALK</small></b><span data-t="武汉 · 汉口老建筑漫游|Hankou Heritage Walk"></span></div>
+ <nav><button id="archive" data-i="book"><span data-t="史料库|Sources"></span></button><button id="share" data-i="qr"><span data-t="扫码漫游|Share"></span></button><button id="lang" data-i="lang">EN</button></nav>
+</header>
+<main>
+<div id="stage">
+ <div id="viewport"></div>
+ <div class="left"><button id="light" data-i="sun"></button><button id="photo" data-i="image"><span data-t="实景照片|Photos"></span></button></div>
+ <div class="right"><button id="full" data-i="full" data-a="全屏|Fullscreen"></button><button id="help" data-i="help" data-a="操作说明|How to explore"></button></div>
+ <div class="zoom"><button id="in" data-i="plus" data-a="放大|Zoom in"></button><button id="out" data-i="minus" data-a="缩小|Zoom out"></button><button id="home" data-i="reset" data-a="复位|Reset"></button></div>
+ <div id="joy"><i></i></div>
+ <div id="hint"></div>
+ <div class="tools"><button id="walk" data-i="walk"><span data-t="街上漫步|Walk"></span></button><button id="auto" data-i="orbit"><span data-t="环绕|Orbit"></span></button></div>
+ <button id="mark" data-t="3D 示意复原|3D interpretation"></button>
+</div>
+<article>
+ <div id="titleBar"><div class="caption"><span id="number"></span><span id="state"></span></div>
+ <h1></h1><div class="address" data-i="pin"><span id="place"></span></div></div>
+ <div class="sound"><button id="play" data-i="play"></button><strong id="track"></strong><input type="range" id="seek" value="0" min="0" max="1000" step="1" aria-label="音频进度"><time>00:00</time><audio preload="metadata"></audio></div>
+ <div class="reading">
+  <div class="section"><h2 id="subject"></h2><button id="read" data-i="voice"><span data-t="朗读|Read"></span></button></div>
+  <div id="text" aria-live="polite"></div>
+  <div class="meta"><button id="refs" data-i="book"></button><button id="back" data-t="回到故事|Back to story"></button></div>
+ </div>
+ <div id="prompt">
+  <div id="examples"></div>
+  <form><button type="button" id="mic" data-i="mic" data-a="语音输入|Dictate"></button>
+  <input id="q" type="text" required maxlength="220" autocomplete="off" aria-label="问题">
+  <button id="send" data-i="send" data-a="发送|Send"></button></form>
+  <div id="notice" role="status"></div>
+ </div>
+</article>
+</main>
+<section id="directory"><div class="section"><h2 data-t="十栋老建筑|Ten landmarks"></h2><span id="drag" data-t="点选建筑，开启下一段漫游|Choose your next stop"></span></div><div id="list"></div></section>
+<dialog><div class="section"><h2 id="dTitle"></h2><button id="close" data-i="x" data-a="关闭|Close"></button></div><div id="contents"></div></dialog>
+</body></html>

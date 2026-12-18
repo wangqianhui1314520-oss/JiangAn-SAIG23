@@ -1,0 +1,391 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300">
+<defs>
+  <pattern id="ja-lined" width="5" height="3" patternUnits="userSpaceOnUse">
+<path d="M0 .9h5" stroke="#16483e" stroke-width=".43" opacity=".65"/>
+</pattern>
+  <pattern id="ja-hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+<path d="M-1 1l2-2M0 4l4-4M3 5l2-2" stroke="#16483e" stroke-width=".58" opacity=".84"/>
+</pattern>
+  <pattern id="ja-tile" width="8" height="4" patternUnits="userSpaceOnUse">
+<path d="M0 .5h8M4 .5V4" stroke="#16483e" stroke-width=".48" opacity=".74"/>
+</pattern>
+  <pattern id="ja-block" width="18" height="9" patternUnits="userSpaceOnUse">
+<path d="M0 1h18M0 5.5h18M3 1v4.5M12 0v1M12 5.5V9" stroke="#16483e" stroke-width=".45" opacity=".52"/>
+</pattern>
+  <pattern id="ja-grid" width="6" height="6" patternUnits="userSpaceOnUse">
+<path d="M0 0l6 6M6 0L0 6" stroke="#16483e" stroke-width=".6" opacity=".8"/>
+</pattern>
+  <g id="ja-cap" stroke="#16483e" stroke-linejoin="round" stroke-width="1.1" fill="#fbf7ed">
+    <path d="M-3.5 0L-3-3 -2.2-4H-1v-3.5H1V-4h1.2L3-3l.5 3Z"/>
+<circle cy="-8.1" r="2.2"/>
+<path d="M-3-3H3"/>
+  </g>
+  <g id="ja-arch" stroke="#16483e" fill="#fbf7ed" stroke-linejoin="round" stroke-width="1">
+    <path fill="#16483e" d="M-12 37V13a12 12 0 0124 0v24Z"/>
+    <path d="M-12 35V12a12 12 0 0124 0v23h-3V12a9 9 0 00-18 0v23Z"/>
+    <path fill="#16483e" d="M-7.8 35V12a7.8 7.8 0 0115.6 0v23Z"/>
+    <path stroke="#fbf7ed" stroke-width=".9" fill="none" d="M0 4v30M-8 12H8M-8 15H8M-6 6l6 6 6-6M-7 21H7M-7 27H7M-5 16v17M1.8 16v17"/>
+    <path stroke-width=".8" d="M-13.5 12h5.7v2h-5.7zm21.3 0h5.7v2H7.8zM-2-1h4L1 4h-2ZM-9 4l2 2M9 4L7 6"/>
+    <path d="M-13 34h26v2.4h-26z"/>
+<path stroke-width=".55" d="M-10.4 15v18M10.4 15v18"/>
+  </g>
+  <g id="ja-square" fill="#fbf7ed" stroke="#16483e" stroke-linejoin="round">
+    <path d="M-12 0h24v2H-12zM-10 2h20v30h-20z"/>
+<path fill="#16483e" d="M-8 3h16v27h-16z"/>
+    <path stroke="#fbf7ed" fill="none" stroke-width="1" d="M0 4v26M-6 4v26M2 4v26M-8 10H8M-8 12H8M-8 18H8M-8 24H8"/>
+    <path d="M-12 30h24v2h-24zM-10 33h20M-8 35H8"/>
+  </g>
+  <g id="ja-portal" fill="#fbf7ed" stroke="#16483e" stroke-width="1" stroke-linejoin="round">
+    <path d="M-14 52V14a14 14 0 0128 0v38Z"/>
+<path fill="#16483e" d="M-11 52V14a11 11 0 0122 0v38Z"/>
+    <path stroke="#fbf7ed" fill="none" d="M0 3v49M-8 6l8 8 8-8M-10 14h20M-10 16h20M-9 38h7V18h-7zM2 38h7V18H2ZM-9 40h7v9h-7zM2 40h7v9H2Z"/>
+    <path d="M-15 13h5v3h-5zm25 0h5v3h-5zM-15 49h5v3h-5zm25 0h5v3h-5zM-3-1h6L2 5h-4Z"/>
+    <path fill="none" stroke-width=".77" d="M-14 21h3m-3 7h3m-3 7h3m-3 7h3M14 21h-3m3 7h-3m3 7h-3m3 7h-3M-10 4l2 2M10 4L8 6"/>
+  </g>
+  <g id="ja-railing" stroke="#16483e" stroke-width="1" fill="#fbf7ed">
+    <path d="M-16-1h32v2h-32zM-15 8h30v3h-30zM-15 11h30l-3 2h-24Z"/>
+    <path fill="none" stroke-width="1.55" d="M-14 1v7m4-7v7m4-7v7m4-7v7m4-7v7m4-7v7m4-7v7m4-7v7"/>
+    <path stroke-width="2.3" d="M-14 4v2m4-2v2m4-2v2m4-2v2m4-2v2m4-2v2m4-2v2m4-2v2"/>
+  </g>
+  <g id="ja-pillar" stroke="#16483e" stroke-linejoin="round" fill="#fbf7ed">
+    <path d="M-6 0h12l-1 4H-5zM-4 4h8l.8 58h-9.6zM-5 62H5v3H-5zM-6 65H6v4H-6z"/>
+    <path d="M-4 6h8M-2 8l-.4 53M0 8v53M2 8l.5 53" fill="none" stroke-width=".78"/>
+    <path d="M-7 0H7v2H-7zM-3 5a1.6 1.6 0 11-3 0 3.2 3.2 0 016 0 3.2 3.2 0 016 0 1.6 1.6 0 11-3 0"/>
+  </g>
+  <g id="ja-lamp" stroke="#16483e" fill="#fbf7ed" stroke-width="1.45" stroke-linejoin="round">
+    <path fill="#16483e" d="M-4 0v-3h1.5l.4-11 1-.5.5-41H.6l.5 41 1 .5.4 11H4v3Z"/>
+    <path d="M-2-17h4M-2-52h4M-2-55h4L5-66H-5zM-6-66H6L1-70H-1Z"/>
+    <path fill="#16483e" d="M0-73v3M-1.7-66l1 11M3-66L1-55M-3-3h6"/>
+  </g>
+  <g id="ja-birds" fill="#16483e">
+    <path d="M0 0Q5-2 10 3Q14-2 21-1 13 1 10 6 6 1 0 0ZM29 12q4-1 7 2 3-4 7-3-4 1-7 5-2-3-7-4ZM-18 14q4-1 7 1 3-3 8-2-5 1-8 4-2-2-7-3Z"/>
+  </g>
+</defs>
+<circle cx="465" cy="80" r="48" fill="#bf5336"/>
+<use href="#ja-birds" x="150" y="68"/>
+<use href="#ja-birds" transform="translate(540 48) scale(.66)"/>
+<g stroke="#16483e" fill="none" stroke-width=".85" opacity=".66" stroke-linecap="round">
+  <path d="M66 103h25q7-4 16-2 8-7 18 0 12-1 16 3h38M107 108h25m4 0h13M216 58h49m-15-4h26m-39 0h6M397 49h25m-33 0h4M490 103h32q6-5 11-3 11-9 23 1 11-2 16 3h32m-75 5h22m5 0h23"/>
+</g>
+<g stroke="#16483e" fill="#fbf7ed" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+<path opacity=".66" fill="#c4d1c7" d="M13 267v-49h11v-22h4v-5h12v5h9v-24h18v-10h9v6h8v-13h11v-8h24l8-21 9 18h22v-8h16v37h292v-38h22v-15h11v-5h10v7h10v24h12v-4h17v16h9v-24h7v-10h5v10h5v31h16v21h12v-7h13v32h10v56Z"/>
+<path opacity=".86" fill="url(#ja-lined)" stroke="none" d="M14 268v-50h13v-18h28v-19h50v87ZM516 255v-97h31v7h28v17h14v24h23v20h11v31Z"/>
+<path d="M16 225h17m-15 4h13M23 209h17m542-17h27m-10 3h19m-16 31h21m-12 3h12" opacity=".65"/>
+<path stroke-width="1.7" d="M298 86L103 143.67 103 268.18 298 275Z" fill="#f8f4e7"/>
+<path stroke-width="0.3" d="M298 91L103 146.97 103 264.22 298 269Z" fill="url(#ja-block)"/>
+<path d="M300 84.41 289 68.98 115 126.53 99 144.2Z" fill="#a2b9b0"/>
+<path d="M300 84.41 289 68.98 115 126.53 99 144.2Z" fill="url(#ja-tile)"/>
+<path stroke-width="1" d="M282.5 67.24L274.5 69.94 274.5 85.28 282.5 82.8Z" />
+<path stroke-width="1" d="M284 65.75L273 69.49 273 72.36 284 68.68Z" />
+<use href="#ja-square" transform="matrix(0.55 -0.1781 0 0.4057 278.5 76.31)"/>
+<path stroke-width="1" d="M285.5 73.07L271.5 77.63 271.5 79.53 285.5 75.03Z" />
+<path stroke-width="1" d="M298 93L294 94.13 294 209.32 298 209Z" />
+<path stroke-width="0.5" d="M295 97.83L292.5 98.52 292.5 208.45 295 208.25Z" fill="url(#ja-hatch)"/>
+<use href="#ja-arch" transform="matrix(1.03 -0.2686 0 1.0142 278.5 111.08)"/>
+<use href="#ja-square" transform="matrix(1.05 -0.1746 0 1.2073 278.5 163.24)"/>
+<use href="#ja-railing" transform="matrix(1.03 -0.1154 0 0.9079 278.5 193.18)"/>
+<use href="#ja-portal" transform="matrix(1.08 -0.0756 0 0.9852 278.5 216.37)"/>
+<path stroke-width="1" d="M298 227L288.5 227.47 288.5 230.42 298 230Z" />
+<path stroke-width="1" d="M268.5 228.45L259 228.91 259 231.71 268.5 231.29Z" />
+<path stroke-width="1" d="M243.5 80.41L235.5 83.11 235.5 97.36 243.5 94.88Z" />
+<path stroke-width="1" d="M245 78.99L234 82.73 234 85.39 245 81.72Z" />
+<use href="#ja-square" transform="matrix(0.55 -0.1781 0 0.377 239.5 88.94)"/>
+<path stroke-width="1" d="M246.5 85.76L232.5 90.32 232.5 92.09 246.5 87.58Z" />
+<path stroke-width="1" d="M259 104.06L255 105.19 255 212.46 259 212.14Z" />
+<path stroke-width="0.5" d="M256 108.61L253.5 109.3 253.5 211.66 256 211.45Z" fill="url(#ja-hatch)"/>
+<use href="#ja-arch" transform="matrix(1.03 -0.2686 0 0.9425 239.5 121.25)"/>
+<use href="#ja-square" transform="matrix(1.05 -0.1746 0 1.122 239.5 169.73)"/>
+<use href="#ja-railing" transform="matrix(1.03 -0.1154 0 0.8438 239.5 197.55)"/>
+<use href="#ja-portal" transform="matrix(1.08 -0.0756 0 0.9156 239.5 219.09)"/>
+<path stroke-width="1" d="M259 228.91L249.5 229.38 249.5 232.12 259 231.71Z" />
+<path stroke-width="1" d="M229.5 230.36L220 230.82 220 233.41 229.5 233Z" />
+<path stroke-width="1" d="M204.5 93.58L196.5 96.28 196.5 109.44 204.5 106.96Z" />
+<path stroke-width="1" d="M206 92.23L195 95.97 195 98.43 206 94.75Z" />
+<use href="#ja-square" transform="matrix(0.55 -0.1781 0 0.3483 200.5 101.57)"/>
+<path stroke-width="1" d="M207.5 98.46L193.5 103.01 193.5 104.65 207.5 100.14Z" />
+<path stroke-width="1" d="M220 115.11L216 116.25 216 215.6 220 215.28Z" />
+<path stroke-width="0.5" d="M217 119.4L214.5 120.09 214.5 214.87 217 214.66Z" fill="url(#ja-hatch)"/>
+<use href="#ja-arch" transform="matrix(1.03 -0.2686 0 0.8708 200.5 131.42)"/>
+<use href="#ja-square" transform="matrix(1.05 -0.1746 0 1.0367 200.5 176.21)"/>
+<use href="#ja-railing" transform="matrix(1.03 -0.1154 0 0.7796 200.5 201.92)"/>
+<use href="#ja-portal" transform="matrix(1.08 -0.0756 0 0.846 200.5 221.82)"/>
+<path stroke-width="1" d="M220 230.82L210.5 231.29 210.5 233.83 220 233.41Z" />
+<path stroke-width="1" d="M190.5 232.27L181 232.73 181 235.12 190.5 234.7Z" />
+<path stroke-width="1" d="M165.5 106.75L157.5 109.45 157.5 121.52 165.5 119.04Z" />
+<path stroke-width="1" d="M167 105.47L156 109.21 156 111.46 167 107.79Z" />
+<use href="#ja-square" transform="matrix(0.55 -0.1781 0 0.3197 161.5 114.19)"/>
+<path stroke-width="1" d="M168.5 111.15L154.5 115.71 154.5 117.21 168.5 112.7Z" />
+<path stroke-width="1" d="M181 126.17L177 127.3 177 218.74 181 218.42Z" />
+<path stroke-width="0.5" d="M178 130.18L175.5 130.87 175.5 218.08 178 217.87Z" fill="url(#ja-hatch)"/>
+<use href="#ja-arch" transform="matrix(1.03 -0.2686 0 0.7992 161.5 141.59)"/>
+<use href="#ja-square" transform="matrix(1.05 -0.1746 0 0.9514 161.5 182.69)"/>
+<use href="#ja-railing" transform="matrix(1.03 -0.1154 0 0.7155 161.5 206.29)"/>
+<use href="#ja-portal" transform="matrix(1.08 -0.0756 0 0.7763 161.5 224.56)"/>
+<path stroke-width="1" d="M181 232.73L171.5 233.2 171.5 235.53 181 235.12Z" />
+<path stroke-width="1" d="M151.5 234.18L142 234.64 142 236.82 151.5 236.41Z" />
+<path stroke-width="1" d="M126.5 119.92L118.5 122.63 118.5 133.6 126.5 131.12Z" />
+<path stroke-width="1" d="M128 118.72L117 122.45 117 124.5 128 120.82Z" />
+<use href="#ja-square" transform="matrix(0.55 -0.1781 0 0.291 122.5 126.82)"/>
+<path stroke-width="1" d="M129.5 123.85L115.5 128.4 115.5 129.76 129.5 125.26Z" />
+<path stroke-width="1" d="M142 137.23L138 138.36 138 221.88 142 221.56Z" />
+<path stroke-width="0.5" d="M139 140.96L136.5 141.65 136.5 221.28 139 221.08Z" fill="url(#ja-hatch)"/>
+<use href="#ja-arch" transform="matrix(1.03 -0.2686 0 0.7275 122.5 151.76)"/>
+<use href="#ja-square" transform="matrix(1.05 -0.1746 0 0.8661 122.5 189.18)"/>
+<use href="#ja-railing" transform="matrix(1.03 -0.1154 0 0.6513 122.5 210.66)"/>
+<use href="#ja-portal" transform="matrix(1.08 -0.0756 0 0.7067 122.5 227.28)"/>
+<path stroke-width="1" d="M142 234.64L132.5 235.11 132.5 237.24 142 236.82Z" />
+<path stroke-width="1" d="M112.5 236.09L103 236.56 103 238.53 112.5 238.12Z" />
+<path stroke-width="1.3" d="M301 84.11L100 143.91 100 147.17 301 89.13Z" />
+<path stroke-width="1" d="M299 89.71L102 146.59 102 149.22 299 93.72Z" fill="#16483e"/>
+<path stroke-width="1" d="M300 93.44L101 149.5 101 153.44 300 99.46Z" />
+<path stroke-width="0.86" d="M300 96.45L101 151.47" />
+<path stroke-width="0.75" d="M298 103L103 154.87" />
+<path stroke-width="0.3" d="M297 90.29L295 90.87 295 93.85 297 93.28Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M291.43 91.9L289.43 92.47 289.43 95.43 291.43 94.86Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M285.86 93.51L283.86 94.08 283.86 97.01 285.86 96.44Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M280.29 95.12L278.29 95.69 278.29 98.59 280.29 98.02Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M274.71 96.72L272.71 97.3 272.71 100.17 274.71 99.6Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M269.14 98.33L267.14 98.91 267.14 101.75 269.14 101.18Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M263.57 99.94L261.57 100.52 261.57 103.33 263.57 102.76Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M258 101.55L256 102.13 256 104.91 258 104.34Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M252.43 103.16L250.43 103.74 250.43 106.49 252.43 105.92Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M246.86 104.77L244.86 105.34 244.86 108.07 246.86 107.5Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M241.29 106.38L239.29 106.95 239.29 109.65 241.29 109.08Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M235.71 107.98L233.71 108.56 233.71 111.22 235.71 110.66Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M230.14 109.59L228.14 110.17 228.14 112.8 230.14 112.24Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M224.57 111.2L222.57 111.78 222.57 114.38 224.57 113.82Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M219 112.81L217 113.39 217 115.96 219 115.4Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M213.43 114.42L211.43 115 211.43 117.54 213.43 116.98Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M207.86 116.03L205.86 116.61 205.86 119.12 207.86 118.56Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M202.29 117.64L200.29 118.22 200.29 120.7 202.29 120.13Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M196.71 119.25L194.71 119.82 194.71 122.28 196.71 121.71Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M191.14 120.86L189.14 121.43 189.14 123.86 191.14 123.29Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M185.57 122.46L183.57 123.04 183.57 125.44 185.57 124.87Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M180 124.07L178 124.65 178 127.02 180 126.45Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M174.43 125.68L172.43 126.26 172.43 128.6 174.43 128.03Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M168.86 127.29L166.86 127.87 166.86 130.18 168.86 129.61Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M163.29 128.9L161.29 129.48 161.29 131.76 163.29 131.19Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M157.71 130.51L155.71 131.08 155.71 133.34 157.71 132.77Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M152.14 132.12L150.14 132.69 150.14 134.92 152.14 134.35Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M146.57 133.72L144.57 134.3 144.57 136.5 146.57 135.93Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M141 135.33L139 135.91 139 138.08 141 137.51Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M135.43 136.94L133.43 137.52 133.43 139.66 135.43 139.09Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M129.86 138.55L127.86 139.13 127.86 141.24 129.86 140.67Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M124.29 140.16L122.29 140.74 122.29 142.81 124.29 142.25Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M118.71 141.77L116.71 142.35 116.71 144.39 118.71 143.83Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M113.14 143.38L111.14 143.95 111.14 145.97 113.14 145.41Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M107.57 144.99L105.57 145.56 105.57 147.55 107.57 146.99Z" fill="#fbf7ed"/>
+<path stroke-width="1" d="M299 147.81L102 184.7 102 187.33 299 151.82Z" />
+<path stroke-width="1.6" d="M298 154L103 188.47" />
+<path stroke-width="0.86" d="M300 155.65L101 190.13" />
+<path stroke-width="1" d="M300 203.82L101 221.58 101 223.55 300 206.83Z" />
+<path stroke-width="1.6" d="M298 209L103 224.7" />
+<path stroke-width="0.86" d="M300 210.85L101 226.17" />
+<path stroke-width="1" d="M301 267.06L100 262.84 100 265.46 301 271.08Z" />
+<path stroke-width="1.9" d="M301 273.09L100 266.76" />
+<path stroke-width="1.7" d="M376 86L532 146.64 532 267.82 376 275Z" fill="#ced9cf"/>
+<path stroke-width="0.3" d="M376 91L532 149.84 532 263.98 376 269Z" fill="url(#ja-lined)"/>
+<path d="M374 84.22 385 69.91 520 128.6 536 147.56Z" fill="#a2b9b0"/>
+<path d="M374 84.22 385 69.91 520 128.6 536 147.56Z" fill="url(#ja-tile)"/>
+<path stroke-width="1" d="M391.5 68.88L399.5 72.43 399.5 87.57 391.5 84.31Z" />
+<path stroke-width="1" d="M390 67.25L401 72.16 401 74.98 390 70.15Z" />
+<use href="#ja-square" transform="matrix(0.55 0.234 0 0.4012 395.5 78.3)"/>
+<path stroke-width="1" d="M388.5 74.35L402.5 80.34 402.5 82.21 388.5 76.29Z" />
+<path stroke-width="1" d="M376 93L380 94.49 380 209.42 376 209Z" />
+<path stroke-width="0.5" d="M379 98.09L381.5 99 381.5 208.59 379 208.32Z" fill="url(#ja-hatch)"/>
+<use href="#ja-arch" transform="matrix(1.03 0.353 0 1.0029 395.5 112.68)"/>
+<use href="#ja-square" transform="matrix(1.05 0.2294 0 1.1939 395.5 164.26)"/>
+<use href="#ja-railing" transform="matrix(1.03 0.1516 0 0.8978 395.5 193.87)"/>
+<use href="#ja-portal" transform="matrix(1.08 0.0994 0 0.9743 395.5 216.79)"/>
+<path stroke-width="1" d="M376 227L385.5 227.61 385.5 230.55 376 230Z" />
+<path stroke-width="1" d="M405.5 228.9L415 229.51 415 232.24 405.5 231.7Z" />
+<path stroke-width="1" d="M430.5 86.19L438.5 89.74 438.5 103.44 430.5 100.19Z" />
+<path stroke-width="1" d="M429 84.65L440 89.56 440 92.12 429 87.28Z" />
+<use href="#ja-square" transform="matrix(0.55 0.234 0 0.3635 434.5 94.89)"/>
+<path stroke-width="1" d="M427.5 91.03L441.5 97.02 441.5 98.72 427.5 92.79Z" />
+<path stroke-width="1" d="M415 107.53L419 109.02 419 213.55 415 213.13Z" />
+<path stroke-width="0.5" d="M418 112.26L420.5 113.17 420.5 212.81 418 212.54Z" fill="url(#ja-hatch)"/>
+<use href="#ja-arch" transform="matrix(1.03 0.353 0 0.9087 434.5 126.05)"/>
+<use href="#ja-square" transform="matrix(1.05 0.2294 0 1.0818 434.5 172.78)"/>
+<use href="#ja-railing" transform="matrix(1.03 0.1516 0 0.8135 434.5 199.61)"/>
+<use href="#ja-portal" transform="matrix(1.08 0.0994 0 0.8828 434.5 220.38)"/>
+<path stroke-width="1" d="M415 229.51L424.5 230.12 424.5 232.79 415 232.24Z" />
+<path stroke-width="1" d="M444.5 231.41L454 232.02 454 234.49 444.5 233.94Z" />
+<path stroke-width="1" d="M469.5 103.5L477.5 107.06 477.5 119.32 469.5 116.06Z" />
+<path stroke-width="1" d="M468 102.05L479 106.96 479 109.25 468 104.42Z" />
+<use href="#ja-square" transform="matrix(0.55 0.234 0 0.3258 473.5 111.49)"/>
+<path stroke-width="1" d="M466.5 107.72L480.5 113.71 480.5 115.22 466.5 109.3Z" />
+<path stroke-width="1" d="M454 122.06L458 123.55 458 217.68 454 217.25Z" />
+<path stroke-width="0.5" d="M457 126.44L459.5 127.34 459.5 217.03 457 216.76Z" fill="url(#ja-hatch)"/>
+<use href="#ja-arch" transform="matrix(1.03 0.353 0 0.8145 473.5 139.41)"/>
+<use href="#ja-square" transform="matrix(1.05 0.2294 0 0.9697 473.5 181.3)"/>
+<use href="#ja-railing" transform="matrix(1.03 0.1516 0 0.7292 473.5 205.35)"/>
+<use href="#ja-portal" transform="matrix(1.08 0.0994 0 0.7913 473.5 223.97)"/>
+<path stroke-width="1" d="M454 232.02L463.5 232.63 463.5 235.03 454 234.49Z" />
+<path stroke-width="1" d="M483.5 233.92L493 234.53 493 236.73 483.5 236.18Z" />
+<path stroke-width="1" d="M508.5 120.82L516.5 124.37 516.5 135.2 508.5 131.94Z" />
+<path stroke-width="1" d="M507 119.45L518 124.36 518 126.38 507 121.55Z" />
+<use href="#ja-square" transform="matrix(0.55 0.234 0 0.2881 512.5 128.08)"/>
+<path stroke-width="1" d="M505.5 124.4L519.5 130.39 519.5 131.73 505.5 125.8Z" />
+<path stroke-width="1" d="M493 136.59L497 138.08 497 221.8 493 221.38Z" />
+<path stroke-width="0.5" d="M496 140.61L498.5 141.52 498.5 221.24 496 220.97Z" fill="url(#ja-hatch)"/>
+<use href="#ja-arch" transform="matrix(1.03 0.353 0 0.7204 512.5 152.78)"/>
+<use href="#ja-square" transform="matrix(1.05 0.2294 0 0.8576 512.5 189.83)"/>
+<use href="#ja-railing" transform="matrix(1.03 0.1516 0 0.6449 512.5 211.09)"/>
+<use href="#ja-portal" transform="matrix(1.08 0.0994 0 0.6998 512.5 227.56)"/>
+<path stroke-width="1" d="M493 234.53L502.5 235.15 502.5 237.27 493 236.73Z" />
+<path stroke-width="1" d="M522.5 236.43L532 237.05 532 238.97 522.5 238.42Z" />
+<path stroke-width="1.3" d="M373 83.83L535 147.17 535 150.34 373 88.86Z" />
+<path stroke-width="1" d="M375 89.62L533 149.58 533 152.14 375 93.63Z" fill="#16483e"/>
+<path stroke-width="1" d="M374 93.26L534 152.51 534 156.33 374 99.29Z" />
+<path stroke-width="0.86" d="M374 96.27L534 154.42" />
+<path stroke-width="0.75" d="M376 103L532 157.54" />
+<path stroke-width="0.3" d="M377 90.38L379 91.14 379 94.12 377 93.37Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M382.57 92.49L384.57 93.25 384.57 96.19 382.57 95.45Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M388.14 94.61L390.14 95.37 390.14 98.27 388.14 97.52Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M393.71 96.72L395.71 97.48 395.71 100.35 393.71 99.6Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M399.29 98.84L401.29 99.6 401.29 102.42 399.29 101.68Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M404.86 100.95L406.86 101.71 406.86 104.5 404.86 103.75Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M410.43 103.07L412.43 103.82 412.43 106.57 410.43 105.83Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M416 105.18L418 105.94 418 108.65 416 107.9Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M421.57 107.29L423.57 108.05 423.57 110.73 421.57 109.98Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M427.14 109.41L429.14 110.17 429.14 112.8 427.14 112.06Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M432.71 111.52L434.71 112.28 434.71 114.88 432.71 114.13Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M438.29 113.64L440.29 114.4 440.29 116.95 438.29 116.21Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M443.86 115.75L445.86 116.51 445.86 119.03 443.86 118.28Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M449.43 117.87L451.43 118.63 451.43 121.1 449.43 120.36Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M455 119.98L457 120.74 457 123.18 455 122.44Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M460.57 122.09L462.57 122.85 462.57 125.26 460.57 124.51Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M466.14 124.21L468.14 124.97 468.14 127.33 466.14 126.59Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M471.71 126.32L473.71 127.08 473.71 129.41 471.71 128.66Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M477.29 128.44L479.29 129.2 479.29 131.48 477.29 130.74Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M482.86 130.55L484.86 131.31 484.86 133.56 482.86 132.81Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M488.43 132.67L490.43 133.43 490.43 135.64 488.43 134.89Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M494 134.78L496 135.54 496 137.71 494 136.97Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M499.57 136.9L501.57 137.65 501.57 139.79 499.57 139.04Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M505.14 139.01L507.14 139.77 507.14 141.86 505.14 141.12Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M510.71 141.12L512.71 141.88 512.71 143.94 510.71 143.19Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M516.29 143.24L518.29 144 518.29 146.02 516.29 145.27Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M521.86 145.35L523.86 146.11 523.86 148.09 521.86 147.35Z" fill="#fbf7ed"/>
+<path stroke-width="0.3" d="M527.43 147.47L529.43 148.23 529.43 150.17 527.43 149.42Z" fill="#fbf7ed"/>
+<path stroke-width="1" d="M375 147.75L533 186.64 533 189.19 375 151.76Z" />
+<path stroke-width="1.6" d="M376 154L532 190.24" />
+<path stroke-width="0.86" d="M374 155.54L534 191.98" />
+<path stroke-width="1" d="M374 203.77L534 222.53 534 224.44 374 206.78Z" />
+<path stroke-width="1.6" d="M376 209L532 225.5" />
+<path stroke-width="0.86" d="M374 210.8L534 226.99" />
+<path stroke-width="1" d="M373 267.08L535 262.61 535 265.15 373 271.11Z" />
+<path stroke-width="1.9" d="M373 273.12L535 266.42" />
+<g transform="translate(337 0)">
+<path d="M-40 79h80v196h-80Z" stroke-width="1.7"/>
+<path d="M-40 79h80v196h-80Z" fill="url(#ja-block)"/>
+<path d="M24 81h16v190H24Z" fill="#c6d5cb"/>
+<path d="M16 89h24v183H16Z" fill="url(#ja-hatch)" stroke="none"/>
+<path d="M0 10V28m-3-10h6m-6 4h6" stroke-width="1.7"/>
+<circle cy="13" r="1.5" fill="#16483e"/>
+<path d="M-7 29h14L0 22Z" fill="#16483e"/>
+<path d="M-6 29H6v12H-6z"/>
+<path d="M-3 30v9m3-9v9m3-9v9M-8 28h16" stroke-width="1.7"/>
+<path d="M-35 81v-7q5-27 26-36H9q21 9 26 36v7Z" fill="#99b4aa" stroke-width="1.7"/>
+<path d="M-35 81v-7q5-27 26-36H9q21 9 26 36v7Z" fill="url(#ja-grid)"/>
+<g fill="none" stroke-width="1.7">
+<path d="M-34 74q34-10 68 0M-31 65q31-8 62 0M-10 39q-13 16-15 34M10 39q13 16 15 34M-4 39q-7 10-8 30M4 39q7 10 8 30"/>
+<path stroke="#fbf7ed" stroke-width="1.4" d="M-9 39q-12 16-14 32M-3 39q-6 10-7 27M3 39q7 10 7 27"/>
+</g>
+<path d="M-10 37h20v3h-20zM-36 73q36-8 72 0v9h-72Z"/>
+<path d="M-40 80q40-8 80 0l2 5q-42-8-84 0Z" stroke-width="1.7"/>
+<path d="M-41 85q41-8 82 0v5q-41-9-82 0Z" fill="#16483e"/>
+<path d="M-40 90q40-8 80 0v7q-40-7-80 0Z"/>
+<path d="M-42 96q42-7 84 0v4q-42-6-84 0Z"/>
+<circle cy="68" r="10.5" stroke-width="1.55"/>
+<circle cy="68" r="7.4"/>
+<path d="M0 62v6l4 2" fill="none" stroke-width="1.6"/>
+<use href="#ja-cap" x="-36" y="80"/>
+<use href="#ja-cap" x="36" y="80"/>
+<use href="#ja-arch" transform="translate(-26 107) scale(.63 1.06)"/>
+<use href="#ja-arch" transform="translate(26 107) scale(.63 1.06)"/>
+<use href="#ja-arch" transform="translate(0 101) scale(1.27 1.18)"/>
+<path d="M-42 145q42-6 84 0v5q-42-6-84 0Z" stroke-width="1.55"/>
+<path d="M-40 150q40-6 80 0v3q-40-5-80 0Z" fill="#16483e"/>
+<path d="M-40 153q40-5 80 0v4q-40-4-80 0Z"/>
+<use href="#ja-arch" transform="translate(-26 161) scale(.63 1.14)"/>
+<use href="#ja-arch" transform="translate(26 161) scale(.63 1.14)"/>
+<use href="#ja-arch" transform="translate(0 158) scale(1.25 1.1)"/>
+<use href="#ja-railing" transform="translate(-26 191) scale(.72 .92)"/>
+<use href="#ja-railing" transform="translate(26 191) scale(.72 .92)"/>
+<use href="#ja-railing" transform="translate(0 188) scale(1.27 1.13)"/>
+<path d="M-42 203q42-5 84 0v5q-42-5-84 0Z" stroke-width="1.55"/>
+<path d="M-40 208q40-5 80 0v3q-40-5-80 0Z" fill="#16483e"/>
+<use href="#ja-portal" transform="translate(-27 216) scale(.72 1)"/>
+<use href="#ja-portal" transform="translate(27 216) scale(.72 1)"/>
+<use href="#ja-portal" transform="translate(0 211) scale(1.16 1.1)"/>
+<path d="M-40 268h80v3h-80zm-2 3h84v3h-84zm-3 3h90v3h-90z"/>
+<path d="M-39 100h4v44h-4zm74 0h4v44h-4zM-39 157h4v33h-4zm74 0h4v33h-4z"/>
+</g>
+<g transform="translate(102 0)">
+<path d="M-65 176h130v96H-65Z" fill="#acbeb5" stroke-width="1.6"/>
+<path d="M-65 176h130v96H-65Z" fill="url(#ja-hatch)"/>
+<use href="#ja-square" transform="translate(-46 195) scale(.78 1.45)"/>
+<use href="#ja-square" transform="translate(-23 195) scale(.78 1.45)"/>
+<use href="#ja-portal" transform="translate(0 201) scale(.82 1.15)"/>
+<use href="#ja-square" transform="translate(23 195) scale(.78 1.45)"/>
+<use href="#ja-square" transform="translate(46 195) scale(.78 1.45)"/>
+<use href="#ja-pillar" transform="translate(-58 183) scale(1.1 1.13)"/>
+<use href="#ja-pillar" transform="translate(-35 183) scale(1.1 1.13)"/>
+<use href="#ja-pillar" transform="translate(-12 183) scale(1.1 1.13)"/>
+<use href="#ja-pillar" transform="translate(12 183) scale(1.1 1.13)"/>
+<use href="#ja-pillar" transform="translate(35 183) scale(1.1 1.13)"/>
+<use href="#ja-pillar" transform="translate(58 183) scale(1.1 1.13)"/>
+<path d="M-67 179H67v5H-67Z" fill="#16483e"/>
+<path d="M-65 163H65v17H-65Z"/>
+<path d="M-65 165H65v5H-65Z" fill="url(#ja-grid)"/>
+<path d="M-67 177H67v3H-67ZM-69 162H69v4H-69ZM-64 172H64M-64 175H64"/>
+<path d="M-69 162L0 130 69 162Z" fill="url(#ja-hatch)" stroke-width="1.6"/>
+<path d="M-48 157L0 135 48 157Z"/>
+<path d="M-70 163L0 130 70 163V158L0 125 -70 158Z" stroke-width="1.6"/>
+<path d="M-67 262H67v4H-67zm-2 4H69v4H-69zm-2 4H71v4H-71zm-2 4H73v3H-73Z"/>
+<use href="#ja-cap" y="126"/>
+<use href="#ja-cap" x="63" y="155"/>
+<use href="#ja-cap" x="-63" y="155"/>
+<circle cy="148" r="7.7"/>
+<circle cy="148" r="5.5" fill="url(#ja-grid)"/>
+<path d="M-10 147q-3 7-15 7M10 147q3 7 15 7M-10 151l-5 4M10 151l5 4" fill="none"/>
+</g>
+<g transform="translate(536 0)">
+<path d="M-64 158H64v115H-64Z" fill="#d2dfd2" stroke-width="1.6"/>
+<path d="M-64 158H64v115H-64Z" fill="url(#ja-block)"/>
+<path d="M-67 160l12-22H55l12 22Z" fill="#93aca0"/>
+<path d="M-67 160l12-22H55l12 22Z" fill="url(#ja-tile)"/>
+<use href="#ja-square" transform="translate(-43 143) scale(.66 .5)"/>
+<use href="#ja-square" transform="translate(43 143) scale(.66 .5)"/>
+<path d="M-53 143l10-7 10 7zM33 143l10-7 10 7Z"/>
+<path d="M-68 159H68v4H-68ZM-65 164H65v3H-65Z"/>
+<use href="#ja-arch" transform="translate(-48 174) scale(1 1.1)"/>
+<use href="#ja-arch" transform="translate(48 174) scale(1 1.1)"/>
+<use href="#ja-railing" x="-48" y="206"/>
+<use href="#ja-railing" x="48" y="206"/>
+<use href="#ja-portal" transform="translate(48 226) scale(.94 .84)"/>
+<use href="#ja-portal" transform="translate(-48 226) scale(.94 .84)"/>
+<path d="M-67 218H67v4H-67ZM-67 222H67v2H-67Z"/>
+<path d="M-32 271V151h5v-8h6q5-19 21-24 16 5 21 24h6v8h5v120Z"/>
+<path d="M-33 155h10v-9h5q4-16 18-21 14 5 18 21h5v9h10M-27 159h54M-26 162h52M-26 165h52" fill="none"/>
+<circle cy="144" r="10"/>
+<circle cy="144" r="7" fill="url(#ja-grid)"/>
+<use href="#ja-cap" y="120"/>
+<use href="#ja-cap" x="26" y="143"/>
+<use href="#ja-cap" x="-26" y="143"/>
+<use href="#ja-square" transform="translate(-13 173) scale(.94 1.22)"/>
+<use href="#ja-square" transform="translate(13 173) scale(.94 1.22)"/>
+<use href="#ja-railing" x="-15" y="204"/>
+<use href="#ja-railing" x="15" y="204"/>
+<path d="M-34 218h68v4h-68zm3 4h62v3h-62z"/>
+<use href="#ja-portal" transform="translate(0 226) scale(1.38 .82)"/>
+<path d="M-66 269H66v4H-66Zm-2 4H68v3H-68Z"/>
+</g>
+<path stroke-width="1.4" d="M9 278h617M25 275h19m550 0h21M180 274h44m211 0h29M17 281h33m9 0h233m21 0h60m65 0h132m14 0h23"/>
+<path stroke-width=".82" d="M37 285h105m13 0h68m16 0h124m20 0h76m99-1h23M94 289h96m12 0h17m103 0h136m5 0h23m7 0h43M278 293h88M27 269h84m64 0h31m236 0h26"/>
+<use href="#ja-lamp" transform="translate(178 278) scale(1.25)"/>
+<use href="#ja-lamp" transform="translate(457 278) scale(1.15)"/>
+<use href="#ja-lamp" transform="translate(613 277) scale(.75)"/>
+</g>
+</svg>
