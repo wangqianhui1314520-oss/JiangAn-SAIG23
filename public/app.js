@@ -110,7 +110,7 @@ function paint(){
  one('.reading').scrollTop=0;
 }
 function resetVoice(){audio.pause();WalkVoice.stop();notice('')}
-function cancel(){stamp++;pending?.abort();pending=null;resetVoice()}
+function cancel(){hint('',0);stamp++;pending?.abort();pending=null;resetVoice()}
 function story(){cancel();answer=null;question='';paint()}
 $('back').onclick=()=>{story();V?.reset()};
 function choose(i){

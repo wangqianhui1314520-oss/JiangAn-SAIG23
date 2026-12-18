@@ -1,0 +1,31 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+root=Path(__file__).resolve().parent.parent
+with sync_playwright() as pw:
+ b=pw.chromium.launch(channel='chrome',headless=True,args=['--enable-unsafe-swiftshader'])
+ p=b.new_page(viewport={'width':412,'height':915},is_mobile=True,has_touch=True,device_scale_factor=1.5)
+ p.set_default_timeout(50000)
+ p.on('pageerror',lambda e:print('error',str(e)[:220]))
+ def check(r):
+  if '/api/' in r.url or 'audio/' in r.url:print(r.url.split('/')[-1],r.status,flush=True)
+ p.on('response',check)
+ resp=p.goto('https://jiangan-walk-3d.wangqianhui1314520.chatgpt.site/',wait_until='domcontentloaded',timeout=55000)
+ print('home',resp.status,p.title(),flush=True)
+ if resp.status!=200:print(p.locator('body').inner_text()[:90]);raise SystemExit(1)
+ p.wait_for_selector('#world')
+ p.wait_for_timeout(1300)
+ print('WebGL',p.locator('#world').count(),p.locator('#state').inner_text(),flush=True)
+ p.tap('#play');p.wait_for_timeout(2700)
+ print("MP3",p.evaluate("document.querySelector('audio').currentTime"),flush=True)
+ p.tap('.pin[data-n="0"]');print(p.locator('#subject').inner_text(),flush=True)
+ p.tap('[data-id="dazhi"]')
+ p.fill('#q','这座老火车站地下联通各站台的通道有多长？')
+ with p.expect_response('**/api/ask',timeout=45000) as response:p.tap('#send')
+ print('KIMI',response.value.status,response.value.text()[:270],flush=True)
+ p.wait_for_timeout(500)
+ print(p.locator('#notice').inner_text(),p.locator('#text').inner_text(),flush=True)
+ p.evaluate('window.scrollTo(0,0)');p.screenshot(path=str(root/'verify/07-公网问答.png'),full_page=True)
+ p.tap('#photo')
+ p.wait_for_timeout(6500)
+ print('photo dimensions',p.locator('#contents img').evaluate_all("els=>els.map(el=>el.naturalWidth)"),p.locator('#contents').inner_text()[:200],flush=True)
+ b.close()

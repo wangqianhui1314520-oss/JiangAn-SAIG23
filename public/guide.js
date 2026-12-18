@@ -79,7 +79,7 @@ const archiveIntents = {
     freight: /1981|货运|货仓|仓库|循礼门|freight|warehouses?|xunlimen/,
     platform: /站台|月台|platforms?/,
     canopy: /雨棚|雨篷|遮雨|canop|platform roof/,
-    tunnel: /地道|地下通道|水磨石|站台.*(相通|互通|走到)|underpass|subway|passage|between platforms/,
+    tunnel: /地道|地下.{0,15}通道|站台.{0,5}通道|水磨石|站台.*(相通|互通|走到)|underpass|subway|passage|between platforms/,
     terminus: /终点站|南端|北端|准轨|terminus|southern end|northern end|standard.gauge/,
   },
 };
