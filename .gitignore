@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env*
+*.log
+verify/
+*.zip
+*.tar.gz
+*.tmp
+*.local
+__pycache__/
+
+.openai/
+*.dpapi
+*.key
+*.pem
+.npmrc

@@ -1,0 +1,106 @@
+{
+  "projection": "WGS84 (lng,lat)",
+  "credit": "© OpenStreetMap contributors — ODbL 1.0. https://www.openstreetmap.org/copyright · https://opendatacommons.org/licenses/odbl/1-0/ · via Geofabrik Hubei 2026-12-17T21:20:51Z",
+  "buildings": {
+    "bagong": {
+      "name": "巴公房子",
+      "center": [
+        114.2945256,
+        30.5887318
+      ],
+      "osm": "https://www.openstreetmap.org/way/767972191",
+      "check": "https://zh.wikipedia.org/wiki/巴公房子",
+      "note": "巴公房子跨大、小巴公两块；标记取小巴公，靠近转角，另见 way 1314323878。"
+    },
+    "shunfeng": {
+      "name": "顺丰茶栈旧址",
+      "center": [
+        114.2946,
+        30.5881706
+      ],
+      "osm": "https://www.openstreetmap.org/way/1095192398",
+      "check": "https://zh.wikipedia.org/wiki/顺丰茶栈旧址",
+      "note": "轮廓没有名称，百科坐标、门牌和照片拍摄方向可相互对应。此处只做位置判断，不采信“茶厂”与“茶栈”为同一物的推断。"
+    },
+    "yuantai": {
+      "name": "源泰洋行旧址",
+      "center": [
+        114.2953789,
+        30.5894261
+      ],
+      "osm": "https://www.openstreetmap.org/way/1095192368",
+      "check": "https://zh.wikipedia.org/wiki/源泰洋行旧址",
+      "note": "区文保名录第 43 项注明“原俄国巡捕房”。"
+    },
+    "zhan": {
+      "name": "詹天佑故居",
+      "center": [
+        114.2938967,
+        30.5877327
+      ],
+      "osm": "https://www.openstreetmap.org/way/767972192",
+      "check": "https://zh.wikipedia.org/wiki/詹天佑故居",
+      "note": "取故居主楼而不是整个博物馆院落。"
+    },
+    "august": {
+      "name": "八七会议会址",
+      "center": [
+        114.2944707,
+        30.5890321
+      ],
+      "osm": "https://www.openstreetmap.org/way/1096143710",
+      "check": "https://zh.wikipedia.org/wiki/八七会议会址",
+      "note": "另有 OSM 节点 1881949079（纪念馆）。"
+    },
+    "hsbc": {
+      "name": "汉口汇丰银行旧址",
+      "center": [
+        114.2941124,
+        30.5836012
+      ],
+      "osm": "https://www.openstreetmap.org/way/767972188",
+      "check": "https://zh.wikipedia.org/wiki/汉口汇丰银行大楼",
+      "note": "按旧址名称及建筑轮廓，门牌以区名录为准。"
+    },
+    "citi": {
+      "name": "汉口花旗银行大楼",
+      "center": [
+        114.2937997,
+        30.583016
+      ],
+      "osm": "https://www.openstreetmap.org/way/767972189",
+      "check": "https://zh.wikipedia.org/wiki/汉口花旗银行大楼",
+      "note": "按旧址名称及建筑轮廓，未采用照片文件的位置字段；门牌以区名录为准。"
+    },
+    "orient": {
+      "name": "东方汇理银行汉口支行旧址",
+      "center": [
+        114.2981368,
+        30.5915365
+      ],
+      "osm": "https://www.openstreetmap.org/way/1091893005",
+      "check": "https://zh.wikipedia.org/wiki/东方汇理银行汉口支行旧址",
+      "note": "OSM 标现代使用名，门牌“沿江大道171号”与区文保名录一致。"
+    },
+    "consulate": {
+      "name": "汉口美国领事馆旧址",
+      "center": [
+        114.2978479,
+        30.5911598
+      ],
+      "osm": "https://www.openstreetmap.org/way/770782892",
+      "check": "https://zh.wikipedia.org/wiki/江岸区各级文物保护单位列表",
+      "note": "车站路 1 号，取旧美国领事馆楼，非现址。"
+    },
+    "dazhi": {
+      "name": "大智门火车站候车厅",
+      "center": [
+        114.2917138,
+        30.5965538
+      ],
+      "osm": "https://www.openstreetmap.org/way/1289238582",
+      "check": "https://mapcarta.com/W1289238582",
+      "note": "按车站建筑轮廓取点。中文百科大智门站条目所列点偏东北约 540 米，未用作候车厅坐标。"
+    }
+  }
+}

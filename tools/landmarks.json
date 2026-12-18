@@ -1,0 +1,95 @@
+{
+  "attribution": "© OpenStreetMap contributors — https://www.openstreetmap.org/copyright · ODbL 1.0 https://opendatacommons.org/licenses/odbl/1-0/",
+  "points": {
+    "bagong": {
+      "osm": "w1314323878",
+      "point": [
+        114.2942398,
+        30.588405
+      ],
+      "osmLabel": "巴诺夫公馆（大巴公）",
+      "note": "附小巴公 w767972191"
+    },
+    "shunfeng": {
+      "osm": "w1095192398",
+      "point": [
+        114.2946,
+        30.5881706
+      ],
+      "osmLabel": "",
+      "note": "依据附近路口和照片推定，非精确入口"
+    },
+    "yuantai": {
+      "osm": "w1095192368",
+      "point": [
+        114.2953789,
+        30.5894261
+      ],
+      "osmLabel": "汉口俄国巡捕房旧址",
+      "note": ""
+    },
+    "zhan": {
+      "osm": "w767972192",
+      "point": [
+        114.2938967,
+        30.5877327
+      ],
+      "osmLabel": "詹天佑故居",
+      "note": ""
+    },
+    "august": {
+      "osm": "w1096143710",
+      "point": [
+        114.2944707,
+        30.5890321
+      ],
+      "osmLabel": "八七会议会址",
+      "note": ""
+    },
+    "hsbc": {
+      "osm": "w767972188",
+      "point": [
+        114.2941124,
+        30.5836012
+      ],
+      "osmLabel": "汉口汇丰银行大楼旧址",
+      "note": ""
+    },
+    "citi": {
+      "osm": "w767972189",
+      "point": [
+        114.2937997,
+        30.583016
+      ],
+      "osmLabel": "汉口花旗银行大楼旧址",
+      "note": ""
+    },
+    "orient": {
+      "osm": "w1091893005",
+      "point": [
+        114.2981368,
+        30.5915365
+      ],
+      "osmLabel": "中国农业银行",
+      "note": "依据门牌 171 号匹配"
+    },
+    "consulate": {
+      "osm": "w770782892",
+      "point": [
+        114.2978479,
+        30.5911598
+      ],
+      "osmLabel": "美国领事馆旧址",
+      "note": ""
+    },
+    "dazhi": {
+      "osm": "w1289238582",
+      "point": [
+        114.2917138,
+        30.5965538
+      ],
+      "osmLabel": "大智门火车站",
+      "note": ""
+    }
+  }
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>江岸听街 · 建筑导览地图</title><meta name="theme-color" content="#f6f9ff">
+<link rel="icon" href="brand.svg" type="image/svg+xml">
+<link href="street.css" rel="stylesheet"><link href="responsive.css" rel="stylesheet">
+<script src="catalog.js" defer></script><script src="guide.js" defer></script><script src="voice.js" defer></script>
+<script src="atlas.js" defer></script><script src="map.js" defer></script><script src="app.js" defer></script><script src="explore.js" defer></script>
+</head>
+<body>
+<main>
+<div id="atlas" role="region" aria-label="江岸建筑地图">
+ <canvas id="base" tabindex="0" aria-label="地图：方向键平移，加减键缩放"></canvas><div id="landmarks"></div>
+ <div class="mapbar">
+  <div class="layerWrap"><button id="layers" data-i="layers" data-a="地图图层|Map layers"><span data-t="图层|Layers"></span></button>
+   <div id="layersPanel" class="floating" hidden>
+    <b data-t="地图样式|Map style"></b>
+    <div id="styles"><button data-mode="normal"><i></i><span data-t="标准|Standard"></span></button><button data-mode="quiet"><i></i><span data-t="简洁|Minimal"></span></button><button data-mode="dark"><i></i><span data-t="夜间|Night"></span></button></div>
+    <label><span data-t="立体地标|3D landmarks"></span><input type="checkbox" id="showIso" checked></label>
+    <label><span data-t="街道名称|Street labels"></span><input type="checkbox" id="showNames" checked></label>
+   </div>
+  </div>
+  <button id="extent" data-i="extent" data-a="查看全部建筑|Fit all landmarks"></button>
+  <button id="focus" data-i="target" data-a="回到选中建筑|Centre on the selected building"></button>
+  <div class="plusMinus"><button id="zoomIn" data-i="plus" data-a="放大|Zoom in"></button><button id="zoomOut" data-i="minus" data-a="缩小|Zoom out"></button></div>
+ </div>
+ <div id="attribution"><div id="scale"></div><span data-t="导览示意 · |Visitor map · "></span><a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div>
+</div>
+<div id="stage" hidden>
+ <div id="viewport"></div>
+ <div class="left"><button id="mapBack" data-i="map"><span data-t="返回地图|Map"></span></button><button id="light" data-i="sun"></button><button id="photo" data-i="image" data-a="实景对照|Photograph"></button></div>
+ <div class="right"><button id="full" data-i="full" data-a="全屏|Full screen"></button><button id="help" data-i="help" data-a="操作说明与模型下载|Help & download"></button></div>
+ <div class="zoom"><button id="in" data-i="plus" data-a="放大|Zoom in"></button><button id="out" data-i="minus" data-a="缩小|Zoom out"></button><button id="home" data-i="reset" data-a="复位|Reset"></button></div>
+ <div id="joy"><i></i></div><div id="hint"></div>
+ <div class="tools"><button id="walk" data-i="walk"><span data-t="街上漫步|Walk"></span></button><button id="auto" data-i="orbit"><span data-t="环绕|Orbit"></span></button></div>
+ <button id="mark" data-t="3D 示意复原|3D interpretation"></button>
+</div>
+</main>
+<header>
+ <div class="searchbar floating">
+  <button id="brand" data-a="江岸听街 · 回到总览|Jiang’an · Overview"><img src="brand.svg" alt=""><b data-t="江岸听街|Jiang’an"></b></button>
+  <input type="search" id="find" placeholder="搜索建筑、街道" autocomplete="off" enterkeyhint="search" aria-label="搜索建筑、街道">
+  <button id="search" data-i="search" data-a="搜索|Search"></button>
+ </div>
+ <nav class="floating">
+  <button id="all" data-i="directory"><span data-t="建筑列表|Places"></span></button>
+  <button id="saved" data-i="star"><span data-t="我的收藏|Saved"></span></button>
+  <button id="archive" data-i="book"><span data-t="史料库|Sources"></span></button>
+  <button id="lang">EN</button>
+ </nav>
+ <button id="menu" class="floating" data-i="menu" data-a="更多功能|Menu"></button>
+</header>
+<section id="directory" class="floating" hidden>
+ <div class="section"><h2 id="directoryTitle"></h2><button id="endList" data-i="x" data-a="关闭列表|Close list"></button></div>
+ <div id="list"></div>
+</section>
+<article id="sheet" class="floating">
+ <button id="handle" data-a="展开或收起详情|Expand or collapse details"><i></i></button>
+ <div id="details">
+  <section id="cover">
+   <button id="showPhoto" data-a="查看实景照片与署名|View photo & credit"><img id="mainImg" alt=""><span data-i="image" id="photoTag"><span data-t="实景照片|Photo"></span></span></button>
+   <button id="closePlace" data-i="x" data-a="收起详情|Collapse"></button>
+   <div id="titleBar"><h1></h1><button id="badge"></button></div>
+  </section>
+  <div class="info">
+   <div class="address" data-i="pin"><span id="place"></span></div>
+   <div class="actions">
+    <button id="enter3d" data-i="cube"><span>3D 漫游</span></button>
+    <a id="navigate" data-i="nav" href="#" target="_blank" rel="noopener noreferrer"><span data-t="高德地图|Amap"></span></a>
+    <button id="fav" data-i="star"><span></span></button>
+    <button id="share" data-i="share"><span data-t="分享|Share"></span></button>
+   </div>
+   <div class="sound">
+     <button id="play" data-i="play"></button><strong id="track"></strong>
+     <div id="wave"><div></div><input type="range" id="seek" value="0" min="0" max="1000" step="1" aria-label="音频进度"></div>
+     <time>00:00</time><audio preload="metadata"></audio>
+   </div>
+   <div class="reading">
+    <div class="section"><h2 id="subject"></h2><button id="read" data-i="voice"><span data-t="朗读|Read"></span></button></div>
+    <div id="text" aria-live="polite"></div>
+    <div class="meta"><button id="refs" data-i="book"></button><button id="back" data-t="回到故事|Back to story"></button></div>
+   </div>
+  </div>
+ </div>
+ <div id="prompt">
+  <div class="section"><h2 data-i="spark"><span data-t="AI 问答|Ask AI"></span></h2><span id="state"></span></div>
+  <div id="examples"></div>
+  <form><button type="button" id="mic" data-i="mic" data-a="语音输入|Dictate"></button>
+   <input id="q" type="text" required maxlength="220" autocomplete="off" aria-label="问题">
+   <button id="send" data-i="send" data-a="发送|Send"></button></form>
+  <div id="notice" role="status"></div>
+ </div>
+</article>
+<button id="peek" class="floating" hidden><img alt=""><span></span><i data-i="up"></i></button>
+<div id="stepper" class="floating">
+ <button id="prev" data-i="prev" data-a="上一栋|Previous"></button>
+ <button id="stepList"><span id="number"></span><span class="sub" data-t="栋建筑|places"></span></button>
+ <button id="next" data-i="next" data-a="下一栋|Next"></button>
+</div>
+<div id="toast" role="status"></div>
+<dialog><div class="section"><h2 id="dTitle"></h2><button id="close" data-i="x" data-a="关闭|Close"></button></div><div id="contents"></div></dialog>
+</body></html>

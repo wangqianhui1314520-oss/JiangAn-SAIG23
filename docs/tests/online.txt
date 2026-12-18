@@ -1,0 +1,6 @@
+home 200 巴公房子 · 江岸听街
+map 10 Kimi K3.1 Pro
+WebGL 大智门火车站候车厅
+KIMI 200 {"model":"kimi-k3.1-pro","engine":"live","elapsed":6402,"picks":[{"id":"dazhi","key":"tunnel","ref":"X2"}]}
+Kimi 已匹配 · 6.4 s 连接一、二站台的是一条长15.7米、宽2.35米的地道，用钢筋混凝土建造，表面做了水磨石。 X2
+PUBLIC: 10 pins and images, audio, search, model, hotspot, answer, reference OK

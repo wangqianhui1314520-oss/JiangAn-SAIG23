@@ -1,0 +1,12 @@
+Home ready
+bagong pins=3 tracks=2 photo=ok glb=4954340
+shunfeng pins=3 tracks=2 photo=ok glb=1472028
+yuantai pins=3 tracks=2 photo=ok glb=3821564
+zhan pins=3 tracks=2 photo=ok glb=3512852
+august pins=3 tracks=2 photo=ok glb=2653020
+hsbc pins=3 tracks=2 photo=ok glb=2968468
+citi pins=3 tracks=2 photo=ok glb=2987296
+orient pins=3 tracks=2 photo=ok glb=2991700
+consulate pins=3 tracks=2 photo=ok glb=2684948
+dazhi pins=3 tracks=2 photo=ok glb=2948296
+10 distinct GLBs / 30 hotspots / 20 audio playbacks / 27 links / mobile layout / 0 page errors
