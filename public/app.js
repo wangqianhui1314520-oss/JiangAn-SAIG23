@@ -182,7 +182,8 @@ async function ask(q){
   else if(quick.state==='partial')result=quick;
   else if(found.length>0){
    const combined=quick.state==='ok'&&quick.rows.some(r=>found.includes(r))?[...new Set([...quick.rows,...found])]:found;
-   result={id:j.picks.every(p=>p.id===j.picks[0].id)?j.picks[0].id:quick.id,rows:combined,state:conflict?'partial':'ok'};
+   const distinct=Array.from(new Map(combined.map(row=>[row[0],row])).values());
+   result={id:j.picks.every(p=>p.id===j.picks[0].id)?j.picks[0].id:quick.id,rows:distinct,state:conflict?'partial':'ok'};
   }
   isLive=true;showResult(result,q);
   notice((result.state==='unknown'?t('Kimi 已核对 · ','Kimi · '):t('Kimi 已匹配 · ','Kimi · '))+(j.elapsed/1000).toFixed(1)+' s');
