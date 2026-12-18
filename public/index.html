@@ -4,8 +4,10 @@
 <title>江岸听街 · 建筑导览地图</title><meta name="theme-color" content="#f6f9ff">
 <link rel="icon" href="brand.svg" type="image/svg+xml">
 <link href="street.css" rel="stylesheet"><link href="responsive.css" rel="stylesheet">
+<link href="companion.css" rel="stylesheet">
 <script src="catalog.js" defer></script><script src="guide.js" defer></script><script src="voice.js" defer></script>
 <script src="atlas.js" defer></script><script src="map.js" defer></script><script src="app.js" defer></script><script src="explore.js" defer></script>
+<script src="proximity.js" defer></script><script src="companion.js" defer></script>
 </head>
 <body>
 <main>
@@ -50,6 +52,18 @@
  </nav>
  <button id="menu" class="floating" data-i="menu" data-a="更多功能|Menu"></button>
 </header>
+<aside id="guideBar" class="floating" aria-label="AI 随行导游">
+ <button id="guideStart" data-i="headset"><span data-t="AI 随行导游|AI audio walk"></span><i aria-hidden="true"></i></button>
+ <div id="guideActive" hidden>
+  <button id="guideStatus" data-i="headset">
+   <span><b id="guideTop"></b><small id="guideSub"></small></span>
+  </button>
+  <button id="guidePlay" data-i="pause"></button>
+  <button id="guideNext" data-i="skip" data-a="模拟下一站|Next demo stop" hidden></button>
+  <button id="guideEnd" data-i="x" data-a="结束导览|End audio walk"></button>
+ </div>
+</aside>
+<div id="guideNotice" role="status" class="srOnly"></div>
 <section id="directory" class="floating" hidden>
  <div class="section"><h2 id="directoryTitle"></h2><button id="endList" data-i="x" data-a="关闭列表|Close list"></button></div>
  <div id="list"></div>
@@ -75,6 +89,7 @@
      <div id="wave"><div></div><input type="range" id="seek" value="0" min="0" max="1000" step="1" aria-label="音频进度"></div>
      <time>00:00</time><audio preload="metadata"></audio>
    </div>
+   <div id="guideExtra" hidden></div>
    <div class="reading">
     <div class="section"><h2 id="subject"></h2><button id="read" data-i="voice"><span data-t="朗读|Read"></span></button></div>
     <div id="text" aria-live="polite"></div>

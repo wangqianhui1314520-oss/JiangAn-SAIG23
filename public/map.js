@@ -9,7 +9,9 @@ function createAtlas({root,places,select}) {
  quiet:{land:'#f3f4f6',block:'#edf0f3',shop:'#f0f1f4',public:'#eceef3',green:'#d5eddc',plaza:'#fff',sand:'#e4ecd9',water:'#b9ddf5',minor:'#fff',path:'#fff',major:'#fff',casing:'#e1e4e7',outline:'#d8dee5',road:'#828b9b',text:'#8190a1',halo:'#fff',park:'#589d78',river:'#538bb8'},
  dark:{land:'#172338',block:'#1d2b41',shop:'#272e41',plaza:'#222d44',public:'#2c344e',green:'#204a43',building:'#22354c',edge:'#1e2e45',water:'#10203a',sand:'#233a45',minor:'#384a64',path:'#38605f',major:'#78674b',casing:'#1d2939',outline:'#8e7854',road:'#b5c2d6',text:'#95abc9',halo:'#18263b',park:'#73d4a6',river:'#88b7e4'}
  };
- let w,h,dpr,s=1,cx=0,cy=0,active=0,eng=false,mode='normal',labels=true,iso=true,frame,camera=null,cursor=null,changed=false,bounds,initial=true;
+ let w,h,dpr,s=1,cx=0,cy=0,active=0,eng=false,mode='normal',labels=true,iso=true,frame,camera=null,cursor=null,changed=false,initial=true;
+ const bounds={left:-2600,right:3000,top:-3400,bottom:2520};
+ let visitor=null;
  const paths=(groups,kind)=>groups.map(row=>{
    let path=new Path2D(),X=1e7,Y=1e7,U=-1e7,V=-1e7;
    for(const p of row.slice(kind?2:1)){
@@ -29,17 +31,66 @@ function createAtlas({root,places,select}) {
  const mobile=()=>matchMedia('(max-width:760px)').matches;
  function area(){
   const small=mobile(),sheet=$('sheet'),folded=sheet.hidden,sw=sheet.offsetWidth||390;
-  const a=small?0:folded?0:sw+38,b=small?0:52,top=small?70:82;
-  const bottom=small?(folded?76:sheet.clientHeight+39):75;
-  return [a+(w-a-b)*.49,top+(h-top-bottom)*.56,Math.max(120,w-a-b),Math.max(150,h-top-bottom)]
+  const a=small?0:folded?0:sw+38,b=small?0:52,X=a+(w-a-b)*.49;
+  let top=small?70:82,bottom=small?(folded?76:sheet.clientHeight+39):75;
+  const bar=visitor&&$('guideBar')?.getBoundingClientRect();
+  if(bar?.width){
+   if(bar.top-top<h-bottom-bar.bottom)top=Math.max(top,bar.bottom+8);
+   else bottom=Math.max(bottom,h-bar.top+8)
+  }
+  return [X,top+(h-top-bottom)*.56,Math.max(120,w-a-b),Math.max(150,h-top-bottom)]
  }
- function size(){return Math.min(4,Math.max(.235,w/4800,h/4600))}
+ function size(){return Math.min(4,Math.max(visitor&&mobile() ? .125 : .235,w/4800,h/4600))}
  function limits(){
   s=clamp(s,size(),4.5);
-  cx=clamp(cx,-2600+w/2/s,3000-w/2/s);cy=clamp(cy,-3400+h/2/s,2520-h/2/s);
+  cx=clamp(cx,bounds.left+w/2/s,bounds.right-w/2/s);cy=clamp(cy,bounds.top+h/2/s,bounds.bottom-h/2/s);
   $('zoomOut').disabled=s<=size()+.001;$('zoomIn').disabled=s>=4.499;
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(draw)}
+ // The visitor lives only in this map instance. Never clamp a distant fix to the map edge.
+ function setVisitor(fix,follow=false){
+  const first=!visitor?.follow,pt=fix&&project([fix.longitude,fix.latitude]);
+  const valid=pt&&pt[0]>=bounds.left&&pt[0]<=bounds.right&&pt[1]>=bounds.top&&pt[1]<=bounds.bottom;
+  visitor=valid?{pt,accuracy:fix.accuracy,heading:fix.heading,follow}:null;
+  if(!visitor?.follow&&camera?.following)camera=null;
+  if(visitor?.follow)followVisitor(first);
+  schedule();
+  return !!visitor
+ }
+ function followVisitor(force,instant=false){
+  if(!w||!h||root.hidden||contact.size||mobile()&&document.body.classList.contains('expanded'))return;
+  const [X,Y,W,H]=area(),[x,y]=visitor.pt;
+  // A dead zone around the target avoids re-panning on every metre of GPS jitter.
+  const [u,v]=camera?.following?[(x-camera.tx)*camera.ts+w/2,(y-camera.ty)*camera.ts+h/2]:pos(visitor.pt);
+  if(!force&&Math.abs(u-X)<Math.min(86,W*.18)&&Math.abs(v-Y)<Math.min(76,H*.17))return;
+  goto(x,y,Math.max(s,mobile()?1.55:2.05),instant,true)
+ }
+ function drawVisitor([x,y]){
+  if(x<-45||x>w+45||y<-45||y>h+45)return;
+  const {heading,accuracy}=visitor,dark=mode==='dark';
+  const directed=Number.isFinite(heading)&&heading>=0&&heading<360;
+  ctx.save();ctx.translate(x,y);
+  // The map projection is in metres; the accuracy circle uses the same scale as the ruler.
+  if(Number.isFinite(accuracy)&&accuracy>0){
+   ctx.beginPath();ctx.arc(0,0,Math.min(accuracy*s,Math.hypot(w,h)+90),0,Math.PI*2);
+   ctx.fillStyle=dark?'#41b6ff31':'#1689ff24';ctx.fill();
+   ctx.strokeStyle=dark?'#6fcdff99':'#0872fb75';ctx.lineWidth=1.3;ctx.stroke()
+  }
+  if(directed){
+   ctx.rotate(heading*Math.PI/180);
+   const beam=ctx.createRadialGradient(0,0,10,0,0,46);
+   beam.addColorStop(0,dark?'#6acbffc0':'#1087ffb8');beam.addColorStop(1,'#159aff00');
+   ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,46,-Math.PI*.68,-Math.PI*.32);
+   ctx.fillStyle=beam;ctx.fill()
+  }
+  ctx.beginPath();ctx.arc(0,0,12,0,Math.PI*2);
+  ctx.shadowBlur=7*dpr;ctx.shadowColor='#00265d99';ctx.fillStyle='#057aff';ctx.fill();
+  ctx.shadowBlur=0;ctx.lineWidth=3;ctx.strokeStyle='#fff';ctx.stroke();
+  ctx.beginPath();
+  if(directed){ctx.moveTo(0,-8);ctx.lineTo(6.5,6);ctx.lineTo(0,3);ctx.lineTo(-6.5,6)}
+  else ctx.arc(0,0,3.5,0,Math.PI*2);
+  ctx.fillStyle='#fff';ctx.fill();ctx.restore()
+ }
  function draw(now){
   frame=null;
   if(camera){
@@ -74,19 +125,24 @@ function createAtlas({root,places,select}) {
   }
   ctx.restore();
   const occupied=[],pane=area(),tiny=mobile(),compact=tiny||pane[2]<650;
+  const dense=visitor&&tiny&&s<.48&&pane[3]<360;
   const collides=(x,y,W,H,pad=0)=>occupied.some(r=>Math.abs(r.x-x)<(W+r.W)/2+pad&&Math.abs(r.y-y)<(H+r.H)/2+pad);
   const block=(x,y,W,H)=>occupied.push({x,y,W,H});
-  const decals=[];
+  const decals=[],visitorPin=visitor&&pos(visitor.pt);
+  if(visitorPin)block(...visitorPin,39,39);
   const mapBar=root.querySelector('.mapbar').getBoundingClientRect(),stepBar=document.getElementById('stepper').getBoundingClientRect();
   const sheet=document.getElementById('sheet').getBoundingClientRect();
-  if(!tiny&&sheet.width&&sheet.x<20)block(sheet.x+sheet.width/2,sheet.y+sheet.height/2,sheet.width,sheet.height);
+  if(!tiny&&sheet.width&&(visitor||sheet.x<20))block(sheet.x+sheet.width/2,sheet.y+sheet.height/2,sheet.width,sheet.height);
   for(const r of [mapBar,stepBar])if(r.width)block(r.x+r.width/2,r.y+r.height/2,r.width+4,r.height+4);
+  const guide=$('guideBar')?.getBoundingClientRect();
+  if(guide?.width)block(guide.x+guide.width/2,guide.y+guide.height/2,guide.width+4,guide.height+4);
+  if(visitor&&tiny)block(w/2,31,w,62);
   if(tiny&&sheet.height&&!document.body.classList.contains('expanded'))block(w/2,sheet.y+h/2-19,w,h);
   if(!tiny){const r=document.querySelector('nav').getBoundingClientRect();block(r.x+r.width/2,r.y+r.height/2,r.width,r.height)}
   const Xmargin=tiny?10:6;
-  function layout(o){
+  function layout(o,showImage=iso){
    const [u,v]=pos(o.pt),main=o.i===active;
-   const thumb=iso&&(main||!compact&&s>.315||tiny&&s>=.5&&pane[3]>388&&o.i<5);
+   const thumb=showImage&&!dense&&(main||!compact&&s>.315||tiny&&s>=.5&&pane[3]>388&&o.i<5);
    o.n.classList.toggle('illustrated',thumb);
    const width=o.n.offsetWidth,height=o.n.offsetHeight;
    if(u<-20||v<-22||u>w+20||v>h+24||tiny&&v>h-(sheet.height||0)+20&&!document.body.classList.contains("expanded")){o.n.style.visibility='hidden';return}
@@ -98,16 +154,17 @@ function createAtlas({root,places,select}) {
    function consider(a,b){
     let X=Math.round(clamp(a,width/2+Xmargin,w-width/2-Xmargin)),Y=Math.round(clamp(b,height/2+5,h-height/2-6));
     let score=Math.hypot(X-xx,Y-yy)+Math.hypot(X-u,Y-v)*.14;
-    if(collides(X,Y,width,height,compact?5:14))score+=999;
+    if(collides(X,Y,width,height,dense?2:compact?5:14))score+=999;
     if(tiny&&Y<67+height/2)score+=185;
     if(!main&&Math.abs(X-pos(items[active].pt)[0])<width/2+10&&Math.abs(Y-pos(items[active].pt)[1])<height/2+9)score+=112;
     if(tiny&&Math.abs(X-u)+Math.abs(Y-v)>185)score+=110;
     if(score<best){best=score;x=X;y=Y}
    }
    consider(xx,yy);
-   if(best>50)for(let r=1;r<=9;r++)for(let j=0;j<20;j++){
+   if(best>50)for(let r=1;r<=9||dense&&best>=950&&r<=20;r++)for(let j=0;j<20;j++){
      let t=j*Math.PI/10;consider(u+Math.cos(t)*r*(compact?17:24),v+Math.sin(t)*r*(compact?13:21))
    }
+   if(best>=950&&thumb&&(visitor||guide?.width))return layout(o,false);
    o.n.style.visibility=best<950?'visible':'hidden';
    if(best>=950)return;
    o.n.classList.toggle('illustrated',thumb);
@@ -174,14 +231,15 @@ function createAtlas({root,places,select}) {
     ctx.beginPath();ctx.arc(u,v,main?6:4,0,Math.PI*2);ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.fillStyle=main?'#1959fe':'#5983dc';ctx.stroke();ctx.fill()
    }
   }
+  if(visitorPin)drawVisitor(visitorPin);
   let step=[10,20,50,100,200,500].filter(n=>s*n<108).pop()||10;
   $('scale').style.width=Math.round(step*s)+'px';$('scale').textContent=step+(eng?' m':' 米')
  }
- function goto(x,y,z,instant){
+ function goto(x,y,z,instant,following=false){
   const [X,Y]=area();const tx=x+(w/2-X)/z,ty=y+(h/2-Y)/z;
   if(instant||matchMedia('(prefers-reduced-motion:reduce)').matches){
    cx=tx;cy=ty;s=z;camera=null
-  }else camera={x:cx,y:cy,s,tx,ty,ts:z,start:performance.now()};
+  }else camera={x:cx,y:cy,s,tx,ty,ts:z,start:performance.now(),following};
   schedule()
  }
  function focus(instant=false,zoom=false){
@@ -190,13 +248,18 @@ function createAtlas({root,places,select}) {
   goto(x+(mobile()?(active===0?35:18)/k:Math.min(129,W*.125)/k),y,k,instant)
  }
  function fit(){
-  let [X,Y,W,H]=area();goto(5,-46,Math.min((W-48)/835,Math.max(175,H-48)/1640),false)
+  const [X,Y,W,H]=area();
+  if(visitor){
+   // Leave room above the first point for the guide, below the last for the stepper.
+   const z=Math.max(size(),Math.min((W-64)/735,(H-72)/1500));
+   goto(-8,-88+(.06*H+14)/z,z,false)
+  }else goto(5,-46,Math.min((W-48)/835,Math.max(175,H-48)/1640),false)
  }
  function resize(){
   let p=root.getBoundingClientRect();if(!p.width||!p.height)return;
   w=Math.round(p.width);h=Math.round(p.height);dpr=Math.min(devicePixelRatio||1,2);
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-  focus(true);initial=false
+  focus(true);if(visitor?.follow)followVisitor(true,true);initial=false
  }
  function lang(en,names){
   eng=en;items.forEach(({n,cap,i})=>{cap.textContent=names[i];n.title=places[i].name[en];n.setAttribute('aria-label',n.title)});schedule()
@@ -245,5 +308,5 @@ function createAtlas({root,places,select}) {
  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>style(b.dataset.mode));
  $('showIso').onchange=e=>{iso=e.target.checked;schedule()};$('showNames').onchange=e=>{labels=e.target.checked;schedule()};
  style('normal');resize();new ResizeObserver(resize).observe(root);
- return {setActive,lang,fit,focus,resize,redraw:schedule}
+ return {setActive,lang,fit,focus,resize,redraw:schedule,setVisitor}
 }

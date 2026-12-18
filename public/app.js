@@ -1,6 +1,8 @@
 'use strict';
 const $=k=>document.getElementById(k),one=k=>document.querySelector(k),el=(tag,s)=>{let x=document.createElement(tag);if(s!==undefined)x.textContent=s;return x};
 const icons={
+ headset:'M3 14v-2a9 9 0 0 1 18 0v2M7.5 12H5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h2.5zM16.5 12H19a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2.5zM19 19q0 3-5 3h-2',
+ skip:'M5 5v14l11-7ZM19 5v14',
  search:'M20.5 20.5 16 16M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0',
  directory:'M9 5h12M9 12h12M9 19h12M3 4.5h1v1H3zM3 11.5h1v1H3zM3 18.5h1v1H3z',
  layers:'m12 3 10 5-10 5-10-5zm-10 9 10 5 10-5M2 16l10 5 10-5',
@@ -105,8 +107,10 @@ function station(){
  updateURL();
  const url='audio/'+b.id+t('-zh.mp3','-en.mp3');if(audio.getAttribute('src')!==url){audio.src=url;audio.load()}
  player();refreshPlace();
+ window.Companion?.refresh();
  $('examples').replaceChildren();
  for(const pair of b.q){let x=el('button',pair[en]);x.onclick=()=>ask(pair[en]);$('examples').append(x)}$('examples').scrollLeft=0;
+ window.Companion?.prompts();
 }
 function localize(){
  document.documentElement.lang=t('zh-CN','en');
@@ -117,6 +121,7 @@ function localize(){
 }
 function paint(){
  const out=$('text');out.replaceChildren();text('subject',question||t('建筑故事','Building story'));
+ if(answer?.walk)out.append(el('p',answer.walk[en]));
  for(let row of rows())out.append(row[en]+' ',cite(row[2]),' ');
  if(answer?.state==='unknown'||answer?.state==='partial')out.append(el('strong',t('暂无确切资料','No verified information is available.')),el('p',t('已收录的材料不足以确认这一点。','This detail is not established by the available sources.')));
  if(answer?.state==='clarify')out.append(el('p',t('请先选定一栋建筑，或在问题中说出楼名。','Please choose a building or name it in your question.')));
@@ -141,7 +146,7 @@ function point(i){
 }
 function read(){
  if(speaking){WalkVoice.stop();return}
- audio.pause();const msg=rows().map(r=>r[en]).join(' ')+(answer?.state==='partial'||answer?.state==='unknown'?t('暂无确切资料。','No verified information is available.'):'');
+ audio.pause();const msg=(answer?.walk?.[en]||'')+rows().map(r=>r[en]).join(' ')+(answer?.state==='partial'||answer?.state==='unknown'?t('暂无确切资料。','No verified information is available.'):'');
  if(!msg)return;
  WalkVoice.read(msg,t('zh','en'),{onBusy:v=>{speaking=v;iconText('read','voice',t(v?'停止':'朗读',v?'Stop':'Read'))},onInfo:notice})
 }
@@ -170,11 +175,13 @@ async function ask(q){
  if(!q.trim())return;cancel();let my=stamp;
  field.value='';field.blur();q=q.trim();
  if(/[\u3400-\u9fff]/.test(q))en=0;else if(/[a-z]{2}/i.test(q))en=1;
+ const walk=window.Companion?.nearby(q);
+ if(walk){showResult(walk,q);notice(t('随行导游 · 本机计算','Audio walk · on-device'));window.Companion.answerReady();return}
  const active=bld(),quick=guide(DATA,active,q);
  const online=location.protocol!=='file:'&&navigator.onLine;
  const interim=online&&quick.state==='unknown'?{...quick,state:'pending'}:quick;
  showResult(interim,q);
- if(!online){notice(t('离线 · 本地资料匹配','Offline · local lookup'));return}
+ if(!online){notice(t('离线 · 本地资料匹配','Offline · local lookup'));window.Companion?.answerReady();return}
  if(interim.state==='pending')text('text',t('正在对照已收录史料…','Checking the archive…'));
  notice(t('Kimi 正在核对资料…','Kimi is checking the sources…'));
  pending=new AbortController();let controller=pending,deadline=setTimeout(()=>controller.abort(),33000);
@@ -198,7 +205,7 @@ async function ask(q){
   notice((result.state==='unknown'?t('Kimi 已核对 · ','Kimi · '):t('Kimi 已匹配 · ','Kimi · '))+(j.elapsed/1000).toFixed(1)+' s');
  }catch(e){
   if(my!==stamp)return;showResult(quick,q);notice(t('AI 服务暂未响应，已转本地资料匹配。','AI unavailable. Using local records.'));
- }finally{clearTimeout(deadline);if(my===stamp)pending=null}
+ }finally{clearTimeout(deadline);if(my===stamp){pending=null;window.Companion?.answerReady()}}
 }
 one('form').onsubmit=e=>{e.preventDefault();ask(field.value)};
 $('light').onclick=()=>{night=!night;V?.day(night);icon($('light'),night?'moon':'sun');localize()};

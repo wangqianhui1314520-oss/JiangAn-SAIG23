@@ -152,6 +152,7 @@ async function scene(on){
  endList();hideNav();toggleInfo(true);expandSheet(false);
  if($('stage').classList.contains('expand'))$('full').click();
  viewing=on;document.body.classList.toggle('model',on);
+ window.Companion?.visibility();
  $('stage').hidden=!on;$('atlas').hidden=on;$('layersPanel').hidden=true;
  $('enter3d').querySelector('span').textContent=on?t('返回地图','Map'):t('3D 漫游','Explore 3D');
  icon($('enter3d'),on?'map':'cube');updateURL();
