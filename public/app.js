@@ -1,6 +1,17 @@
 'use strict';
 const $=k=>document.getElementById(k),one=k=>document.querySelector(k),el=(tag,s)=>{let x=document.createElement(tag);if(s!==undefined)x.textContent=s;return x};
 const icons={
+ search:'M20.5 20.5 16 16M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0',
+ directory:'M9 5h12M9 12h12M9 19h12M3 4.5h1v1H3zM3 11.5h1v1H3zM3 18.5h1v1H3z',
+ layers:'m12 3 10 5-10 5-10-5zm-10 9 10 5 10-5M2 16l10 5 10-5',
+ star:'m12 2.75 3 6.1 6.78.99-4.91 4.76 1.16 6.72L12 18.14l-6.03 3.18 1.16-6.72-4.91-4.76L9 8.85Z',
+ share:'M9 10 16 6m-7 8 7 4M9 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM21 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm0 14a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+ nav:'M21 3 3 10.5l8 2.5 2.5 8z',cube:'m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10',
+ spark:'M10 4c.7 5 3 7.5 8 8-5 .8-7 3-8 9-1-6-3-8-8-9 5-.5 7-3 8-8ZM19 2v6m-3-3h6m-3 12v4m-2-2h4',
+ menu:'M4 6h16M4 12h16M4 18h16',prev:'m14.5 5-7 7 7 7',next:'m9.5 5 7 7-7 7',up:'m5 15 7-7 7 7',
+ extent:'M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5M8 9h8v6H8z',
+ target:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM12 2v4m0 12v4M2 12h4m12 0h4M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ map:'M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zm6-2v16m6-14v16',
  book:'M12 6C8 3 4 4 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15',qr:'M3 3h7v7H3z M14 3h7v7h-7zM3 14h7v7H3z M14 14h3v3h-3z M20 14v4h-3v3m4 0h-1m-7-1h1',
  lang:'M2 5h13M8 2v3M4 8q2 6 8 8M12 5Q11 14 3 18m8 3 5-12 6 12m-9-4h7',
  pin:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 0-6 0 3 3 0 0 0 6 0',
@@ -60,8 +71,8 @@ $('photo').onclick=()=>{
  const note=el('p',t('模型为示意，拍摄角度及外观可能与模型不同。','The model is interpretive. Camera angle and appearance may differ.'));
  bar.className='comparison';bar.append(real,model);
  let frame=null;
- if(V)try{frame=$('world').toDataURL('image/jpeg',.9)}catch{}
- model.disabled=!frame;
+ if(V&&!$('stage').hidden)try{frame=$('world').toDataURL('image/jpeg',.9)}catch{}
+ if(!frame){frame='iso/'+b.id+'.webp';model.textContent=t('3D 模型','3D model')}
  function display(show){
   x.alt=b.name[en]+' · '+(show?real:model).textContent;
   real.setAttribute('aria-pressed',show);model.setAttribute('aria-pressed',!show);
@@ -76,7 +87,7 @@ $('share').onclick=()=>{
  popup(t('扫码漫游','Open on another device'));let x=el('img');x.width=225;x.alt='QR';
  x.src='qr.png';x.onerror=()=>x.hidden=true;
  area.append(x,el('p',t('扫码进入十栋建筑总览。复制下方链接，可直接进入当前建筑。','Scan to start exploring or copy the link to this building.')));
- let url='https://jiangan-walk-3d.wangqianhui1314520.chatgpt.site/'+(en?'?lang=en':'')+'#'+bld().id;
+ let url='https://jiangan-walk-3d.wangqianhui1314520.chatgpt.site/'+params()+'#'+bld().id;
  let box=el('input');box.readOnly=true;box.value=url;box.onclick=()=>box.select();let btn=el('button',t('复制链接','Copy link'));btn.onclick=async()=>{try{await navigator.clipboard.writeText(url);btn.textContent=t('已复制','Copied')}catch{box.select()}};
  area.append(box,btn)
 };
@@ -87,17 +98,13 @@ $('mark').onclick=$('help').onclick=()=>{
 };
 function live(){text('state',isLive?'Kimi K3.1 Pro':t('本地资料库','Local archive'));$('state').className=isLive?'live':''}
 function station(){
- const b=bld();$('number').textContent=t('第 '+num(idx)+' 站  /  10','STOP '+num(idx)+'  /  10');
+ const b=bld();$('number').replaceChildren(el('b',num(idx)),el('span',' / 10'));
  one('h1').textContent=b.name[en];one('h1').className=b.name[en].length>8?'long':'';
  $('place').replaceChildren(b.f.address[en].split(t('的位置列为',' at ')).at(-1).slice(0,-1)+' ',cite(b.row));
  document.title=b.name[en]+t(' · 江岸听街',' · Jiang’an Audio Walk');
- if(location.protocol!=='file:')history.replaceState(null,'',location.pathname+(en?'?lang=en':'')+'#'+b.id);
+ updateURL();
  const url='audio/'+b.id+t('-zh.mp3','-en.mp3');if(audio.getAttribute('src')!==url){audio.src=url;audio.load()}
- player();$('list').replaceChildren();list.forEach((site,i)=>{
-  let item=el('button'),img=el('img');item.className='stop';item.dataset.id=site.id;item.title=site.name[en];item.setAttribute('aria-pressed',idx===i);
-  img.src='thumb/'+site.id+'.jpg';img.alt='';item.append(img,el('b',(en?tags:names)[i]),el('small',num(i)));item.onclick=()=>choose(i);$('list').append(item)
- });
- let chosen=$('list').children[idx];if(chosen.offsetLeft+chosen.offsetWidth>$('list').clientWidth+$('list').scrollLeft||chosen.offsetLeft<$('list').scrollLeft)$('list').scrollLeft=chosen.offsetLeft-$('list').clientWidth/2;
+ player();refreshPlace();
  $('examples').replaceChildren();
  for(const pair of b.q){let x=el('button',pair[en]);x.onclick=()=>ask(pair[en]);$('examples').append(x)}$('examples').scrollLeft=0;
 }
@@ -105,7 +112,7 @@ function localize(){
  document.documentElement.lang=t('zh-CN','en');
  document.querySelectorAll('[data-t]').forEach(x=>x.textContent=x.dataset.t.split('|')[en]);
  document.querySelectorAll('[data-a]').forEach(x=>aria(x.id,x.dataset.a.split('|')[en]));
- iconText('lang','lang',t('EN','中'));field.placeholder=t('问问这栋楼…','Ask a question…');
+ text('lang',t('EN','中'));field.placeholder=t('问问这栋建筑…','Ask about this place…');
  aria('light',t(night?'切换日景':'切换夜景',night?'Day':'Dusk'));live();V?.labels(pins[idx].map(r=>r[en]))
 }
 function paint(){
@@ -116,20 +123,21 @@ function paint(){
  const ids=Array.from(new Set(rows().map(r=>r[2])));
  $('back').hidden=!answer;$('read').hidden=!answer;$('refs').hidden=!ids.length;
  iconText('refs','book',t('查阅出处','Sources')+'  ('+ids.length+')');$('refs').onclick=()=>refs(ids);
- one('.reading').scrollTop=0;
+ $('subject').parentElement.hidden=!answer;$('handle').title=t('点这里展开故事和问答','Tap for stories and Q&A'); $('sheet').classList.toggle('answered',!!answer);
+ if(answer)requestAnimationFrame(()=>{$('details').scrollTop=Math.max(0,one('.reading').offsetTop-10)});
+ else $('details').scrollTop=0;
 }
 function resetVoice(){audio.pause();WalkVoice.stop();notice('')}
 function cancel(){hint('',0);stamp++;pending?.abort();pending=null;resetVoice()}
 function story(){cancel();answer=null;question='';paint()}
 $('back').onclick=()=>{story();V?.reset()};
 function choose(i){
- cancel();idx=i;answer=null;question='';field.value='';station();paint();
- if(V)V.load(bld().id,pins[i].map(r=>r[en]));else $('viewport').style.background='center/cover url(thumb/'+bld().id+'.jpg)';
+ cancel();idx=i;answer=null;question='';field.value='';station();paint();loadModel();
 }
 function point(i){
  cancel();let p=pins[idx][i],row=bld().f[p[2]];
  answer={rows:[row],state:'ok'};question=p[en];paint();hint(row[en],6500);
- if($('stage').classList.contains('expand'))read()
+ if($('stage').classList.contains('expand'))read();else if(isMobile())expandSheet(true)
 }
 function read(){
  if(speaking){WalkVoice.stop();return}
@@ -145,8 +153,9 @@ $('mic').onclick=()=>{
 function player(){
  const d=audio.duration||0,s=audio.currentTime&&!audio.ended?audio.currentTime:d;
  $('seek').value=d?1000*audio.currentTime/d:0;
+ $('wave').style.setProperty('--pct',Number($('seek').value)/10+'%');
  one('time').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
- icon($('play'),audio.paused?'play':'pause');text('track',audio.paused?t('听故事','Listen'):t('暂停','Pause'));aria('play',$('track').textContent)
+ $('wave').classList.toggle('playing',!audio.paused);icon($('play'),audio.paused?'play':'pause');text('track',audio.paused?t('听讲解','Listen'):t('暂停','Pause'));aria('play',$('track').textContent)
 }
 $('play').onclick=()=>{if(!audio.paused)audio.pause();else{story();audio.play().catch(()=>notice(t('音频未加载','Audio unavailable')))}};
 for(const e of ['play','pause','timeupdate','loadedmetadata','ended'])audio.addEventListener(e,player);
@@ -154,8 +163,8 @@ $('seek').oninput=()=>{if(audio.duration)audio.currentTime=$('seek').value/1000*
 $('lang').onclick=()=>{cancel();en=1-en;localize();station();paint()};
 function showResult(r,q){
  let i=list.findIndex(x=>x.id===r.id);
- if(i!==-1&&i!==idx){idx=i;V?.load(bld().id,pins[i].map(x=>x[en]))}
- question=q;answer=r;localize();station();paint()
+ if(i!==-1&&i!==idx){idx=i;loadModel()}
+ question=q;answer=r;localize();station();paint();if(isMobile())expandSheet(true)
 }
 async function ask(q){
  if(!q.trim())return;cancel();let my=stamp;
@@ -198,12 +207,3 @@ $('auto').onclick=()=>V?.auto();$('home').onclick=()=>V?.reset();
 $('in').onclick=()=>V?.zoom(.78);$('out').onclick=()=>V?.zoom(1.27);
 $('full').onclick=()=>{const on=$('stage').classList.toggle('expand');document.body.style.overflow=on?'hidden':'';icon($('full'),on?'x':'full');aria('full',t(on?'退出全屏':'全屏',on?'Exit':'Fullscreen'))};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.open&&$('stage').classList.contains('expand'))$('full').click()});
-try{
- V=JiangAn.viewer($('viewport'),point);choose(idx);
- hint(t('拖动旋转 · 双指缩放 · 点红色热点看细节','Drag to rotate · Pinch to zoom · Tap a marker'),5500)
-}catch(e){
- console.error(e);V=null;$('viewport').replaceChildren();choose(idx);
- for(let k of ['light','walk','auto','in','out','home'])$(k).disabled=true;
- hint(t('当前设备未启用 WebGL 2，展示模型静态预览','WebGL 2 unavailable · Still preview'),14000)
-}
-localize();if(location.protocol!=='file:')fetch('/api/status').then(r=>r.json()).then(j=>{isLive=!!j.configured;live()}).catch(()=>{});

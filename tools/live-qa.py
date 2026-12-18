@@ -14,13 +14,13 @@ with sync_playwright() as pw:
  p=b.new_page(viewport={'width':1400,'height':900})
  p.set_default_timeout(48000)
  assert p.goto(opt.url,wait_until='domcontentloaded').status==200
- p.wait_for_selector('#world')
+ p.wait_for_selector('.poi[aria-pressed=true]')
  print(opt.url,flush=True)
  last=0;tot=[0,0];live=0
  for index,item in enumerate(items,1):
   time.sleep(max(0,7.1-(time.monotonic()-last)))
   k=item['id'];q=item['q'];expect=item['expect'];record=buildings[k]
-  p.click('[data-id="'+k+'"]')
+  p.click('#all');p.click('[data-id="'+k+'"]')
   p.fill('#q',q);last=time.monotonic()
   with p.expect_response('**/api/ask') as r:p.click('#send')
   p.wait_for_function("()=>/已匹配|已核对|Kimi ·|AI 服务|AI unavailable/.test(document.getElementById('notice').innerText)")

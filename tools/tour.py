@@ -16,6 +16,9 @@ with sync_playwright() as pw:
   p.mouse.move(0,0);p.wait_for_timeout(350);p.screenshot(path=str(out/(name+'.png')),full_page=True)
  def click(s):p.locator(s).click()
  p.goto(target)
+ p.wait_for_selector('.poi[aria-pressed=true]')
+ shot('00-地图')
+ click('#enter3d')
  p.wait_for_selector('#world')
  p.wait_for_timeout(850)
  p.evaluate("document.getElementById('hint').style.opacity='0'")
@@ -32,7 +35,7 @@ with sync_playwright() as pw:
  click('#auto');p.wait_for_timeout(350);click('#auto')
  click('#home');p.wait_for_timeout(790)
  for b in data['buildings']:
-  click('[data-id="'+b['id']+'"]')
+  click('#all');click('[data-id="'+b['id']+'"]')
   assert p.locator('h1').inner_text()==b['name'][0]
   p.wait_for_timeout(200)
   assert p.locator('#world').count()==1
@@ -71,11 +74,11 @@ with sync_playwright() as pw:
   click('#close')
  click('#archive');assert len(p.locator('.entry').all())==27;click('#close')
  p.set_viewport_size({'width':390,'height':844})
- click('[data-id="yuantai"]');click('#lang')
+ click('#menu');click('#all');click('[data-id="yuantai"]');click('#menu');click('#lang')
  p.evaluate('window.scrollTo(0,0)');shot('06-手机')
  assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
  for b in data['buildings']:
-  click('[data-id="'+b['id']+'"]')
+  click('#menu');click('#all');click('[data-id="'+b['id']+'"]')
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
   p.wait_for_timeout(90)
   assert p.locator('.pin:visible').count()>0
