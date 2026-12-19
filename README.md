@@ -1,3 +1,48 @@
+
+# 江岸听街 · 随行导览与 3D 讲解（SAIG 2026 · #23 · V7）
+
+> 站在武汉老房子前，打开地图就能找楼、听 20 段中英讲解、进 3D 看建筑细节，还能追问 AI 导游并查回史料出处。
+
+## 一、评委速览
+
+| 检查项 | 状态 | 说明 |
+| --- | --- | --- |
+| 📱 手机适配 | ✅ 达标 | 右上角手机菜单、详情卡上滑展开、底部逐栋切换；390 宽实测 |
+| 🌗 白色 / 深色双主题 | ✅ 达标（V7） | 顶部「深色 / 浅色」按钮（手机在右上角菜单内），深色同步把地图切成夜间图层；`public/theme.css`，选择存本机 |
+| 🐙 提交到 GitHub | ✅ 达标 | 即本仓库（公开）；V7 代码在 `v7` 分支（现 main 已同步） |
+| 🧾 代码管理 | ✅ 达标 | Git 历史完整；`tools/` 内建检查脚本可复现 |
+| 🤖 AI 模型声明 | ✅ 已写明 | **DeepSeek V4.1 Flash**（服务端调用 `api.deepseek.com`，模型名 `deepseek-flash`），只发送建筑编号和主题；未配密钥时用本地字段匹配离线兜底 |
+| 🖥️ 前后端分离 | ✅ 达标 | 前端 `public/`（原生 JS + Three.js 3D）；后端 `server.cjs` / `router.mjs`（`/api/ask`、`/api/guide`、`/api/history`、`/api/status`） |
+| 🗄️ 数据库 | ✅ 达标（V7） | SQLite：Node 22 内置 `node:sqlite` → `data/jiangan.sqlite`，记录每次提问/导览的日志 |
+| 🎬 演示视频 | ⚠️ 无独立视频 | `现场演示.md`（5 分钟演示脚本）+ 在线体验地址 + `public/qr.png` 扫码即看 |
+
+## 二、项目亮点
+
+- **十栋武汉老建筑**：地图导览 + 3D 漫游（WebGL 2）+ 20 段中英音频讲解 + 6 处/栋讲解点可单条朗读。
+- **史料可查**：10 栋共 177 条中英对照史料（142 个引文定位、44 个页面/文档入口），点引文编号打开原始资料。
+- **AI 随行导游**：附近自动播放（定位只在设备内判断），只发建筑编号与主题；无依据时显示「暂无确切资料」，客户端复核引注。
+- **深色主题联动夜间地图图层**；分享二维码直达当前楼与模式；离线也能用（本地字段匹配）。
+- 出处透明：`出处清单.md`、`照片来源说明.md`、`核查补记.md`、`点位来源.md`。
+
+## 三、文件清单与说明
+
+| 文件 / 目录 | 说明 |
+| --- | --- |
+| `README.md` | 本文件 + 原说明 |
+| `server.cjs` | 本机 Node 服务：静态页 + API + SQLite 落库（`node:sqlite`） |
+| `router.mjs` | API 路由逻辑：调用 DeepSeek 或本地检索，校验引注 |
+| `start.cmd` | Windows 启动脚本（`node server.cjs`，打开本机 8323） |
+| `data.json` / `blind.json` / `transfer.json` | 楼栋、点位、讲解与数据迁移数据 |
+| `package.json` / `package-lock.json` | 依赖与脚本（`npm ci`、`npm run build`） |
+| `出处清单.md`、`点位来源.md`、`照片来源说明.md`、`地图数据说明.md`、`核查补记.md`、`现场演示.md` | 出处、许可、核查与 5 分钟演示文档 |
+| `public/` | 前端：`index.html`、`app.js`、`theme.css`（主题）、`atlas.js` / `map.js` / `houses.js` / `catalog.js`（地图数据与渲染）、`guide.js` / `explore.js` / `grand.js`（导览与 3D）、`companion.*`（AI 随行）、`audio/` 20 段中英 mp3、`iso/` 等距渲染图、`photos/` 十栋实景、`thumb/` 缩略图、`qr.png` |
+| `tools/` | `atlas.py`（由 GeoJSON 生成地图）、`build.cjs`、`check-map.cjs` 等检查脚本、`map-test.py` / `tour.py` 浏览器测试、`online.py`、`live-qa.py`、`setup-key.ps1`（写 DeepSeek 密钥） |
+| `.openai/hosting.json` | 线上托管配置（serverless，无状态） |
+
+---
+
+<!-- ===== 以下为原 README 正文 ===== -->
+
 # 江岸听街 · 随行导览与 3D 讲解
 
 [进入地图](https://jiangan-walk-3d.wangqianhui1314520.chatgpt.site/)　[直达巴公房子 3D](https://jiangan-walk-3d.wangqianhui1314520.chatgpt.site/?view=3d#bagong)　[English](https://jiangan-walk-3d.wangqianhui1314520.chatgpt.site/?lang=en#bagong)　[扫码图](public/qr.png)
