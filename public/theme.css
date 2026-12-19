@@ -1,0 +1,83 @@
+/* 浅色（默认）/ 深色双主题。html[data-theme=dark] 时覆盖各组件配色。 */
+html[data-theme=dark]{color-scheme:dark;--blue:#6f9bff;--ink:#e9effb;--muted:#98a7c1;--line:#2a364c;--shadow:0 3px 14px #00000073,0 1px 4px #0000004d;background:#0b1220;color:var(--ink)}
+html[data-theme=dark] body{background:#0b1220;color:#e9effb;color:var(--ink)}
+html[data-theme=dark] .floating,html[data-theme=dark] .mapbar>button,html[data-theme=dark] .plusMinus,html[data-theme=dark] .layerWrap>button,html[data-theme=dark] .searchbar{background:#151f31}
+html[data-theme=dark] #find{border-left-color:#2a364c;color:#e9effb}
+html[data-theme=dark] input::placeholder{color:#7787a3}
+html[data-theme=dark] #atlas{background:#0d1626}
+html[data-theme=dark] .poi span{background:#1a2539;color:#dbe6fa;box-shadow:0 1px 3px #00000080,0 3px 8px #00000059}
+html[data-theme=dark] .poi img{filter:drop-shadow(0 2px 2px #00000080) drop-shadow(0 0 1px #ffffff30)}
+html[data-theme=dark] .mapbar button,html[data-theme=dark] .zoom button{color:#c6d3ea}
+html[data-theme=dark] #attribution{color:#c9d6ee;text-shadow:0 0 2px #0b1220,0 0 3px #0b1220}
+html[data-theme=dark] #atlas[data-style=dark] #attribution{color:#dee8fc;text-shadow:0 1px 2px #0b1220}
+html[data-theme=dark] #layersPanel input{background:#33415a}
+html[data-theme=dark] #layersPanel input:before{background:#e9effb}
+html[data-theme=dark] #address,html[data-theme=dark] .address{color:#9aa9c4}
+html[data-theme=dark] .cite{background:#1d2d4d;color:#9db8ff}
+html[data-theme=dark] .actions{border-bottom-color:#253149}
+html[data-theme=dark] #spotMenu{background:#1b2b49;color:var(--blue)}
+html[data-theme=dark] #spotMenu:hover{background:#22365b}
+html[data-theme=dark] #spotMenu b{color:#a9c2ff;background:#253a63}
+html[data-theme=dark] #fav,html[data-theme=dark] #share{color:#b8c5dd}
+html[data-theme=dark] .sound{background:linear-gradient(110deg,#182a4a,#121d32);color:#a7c4ff}
+html[data-theme=dark] #track{color:#a7c4ff}
+html[data-theme=dark] #wave i{background:#3d5a96}
+html[data-theme=dark] #wave.playing i{background:#6f9bff}
+html[data-theme=dark] #text{color:#c9d5e9}
+html[data-theme=dark] #subject{color:#eef3fc}
+html[data-theme=dark] #state{color:#98a7c1}
+html[data-theme=dark] #examples button{border-color:#2c3b56;color:#b6c5df;background:#17233a}
+html[data-theme=dark] #examples button:hover{color:var(--blue);border-color:#4468a8}
+html[data-theme=dark] #prompt{border-top-color:#253149}
+html[data-theme=dark] #prompt form{background:#0f1929;border-color:#26344c}
+html[data-theme=dark] #prompt form:focus-within{background:#111d30;border-color:#5b82d6}
+html[data-theme=dark] #q{color:#e9effb}
+html[data-theme=dark] #mic{color:#a9b8d3}
+html[data-theme=dark] #notice{color:#9fc0ff}
+html[data-theme=dark] #directory .section{border-bottom-color:#253149}
+html[data-theme=dark] .stop:hover,html[data-theme=dark] .stop[aria-pressed=true]{background:#1b2a44}
+html[data-theme=dark] #stepper #prev:hover,html[data-theme=dark] #stepper #next:hover{background:#1f2d47}
+html[data-theme=dark] #number span{color:#9aa9c4}
+html[data-theme=dark] dialog{background:#151f31;color:#e9effb}
+html[data-theme=dark] dialog>.section{background:#151f31;border-bottom-color:#253149}
+html[data-theme=dark] #close,html[data-theme=dark] #endList{background:#24324b;color:#dbe6fa}
+html[data-theme=dark] #contents .comparison button{background:#1c2c4b;color:#9db8ff}
+html[data-theme=dark] #contents .comparison button[aria-pressed=true]{background:var(--blue);color:#0b1220}
+html[data-theme=dark] #contents .comparison+img{background:#0f1929}
+html[data-theme=dark] #contents .stopTabs{background:#0f1929}
+html[data-theme=dark] #contents .stopTabs button{color:#a9b8d3}
+html[data-theme=dark] #contents .stopTabs button[aria-pressed=true]{color:#9db8ff;background:#1f2d47;box-shadow:0 2px 8px #0000004d}
+html[data-theme=dark] #contents .stopOption{background:#151f31;color:#e9effb;border-bottom-color:#253149}
+html[data-theme=dark] #contents .stopOption:hover,html[data-theme=dark] #contents .stopOption[aria-pressed=true]{background:#1b2a44}
+html[data-theme=dark] .stopOption b{color:#a9c2ff;background:#22365b}
+html[data-theme=dark] .stopOption span span{color:#9aa9c4}
+html[data-theme=dark] .stopOption small{color:#9db8ff}
+html[data-theme=dark] #contents .recordSearch{background:#0f1929}
+html[data-theme=dark] .sourceCard small{color:#98a7c1}
+html[data-theme=dark] #contents .sourceCard button.cite{background:#1d2d4d;color:#9db8ff}
+html[data-theme=dark] #guideStatus small{color:#98a7c1}
+html[data-theme=dark] #guidePlay,html[data-theme=dark] #guideNext{color:#9db8ff;background:#1c2c4b}
+html[data-theme=dark] #guideEnd{color:#a9b8d3}
+html[data-theme=dark] #guideExtra{background:#14233c;color:#d5e0f5}
+html[data-theme=dark] #guideExtra>div{color:#9db8ff}
+html[data-theme=dark] #guideExtra>div button{background:#1f2d47;color:#dbe6fa}
+html[data-theme=dark] #contents .gIntro{background:linear-gradient(114deg,#172a4d,#0f1f3a)}
+html[data-theme=dark] .gIntro strong{color:#eef3fc}
+html[data-theme=dark] .gIntro span{color:#a9b8d3}
+html[data-theme=dark] #contents .gModes button,html[data-theme=dark] #contents .gSecondary,html[data-theme=dark] #contents .gStop{color:#b6c5df;background:#1f2d47}
+html[data-theme=dark] #contents .gModes button[aria-pressed=true]{border-color:#5b82d6;background:#1c2c4b;color:#9db8ff}
+html[data-theme=dark] #contents .gNote{color:#98a7c1}
+html[data-theme=dark] #contents .gSecondary{color:#9db8ff;background:#1b2b49}
+html[data-theme=dark] #contents .gStop{color:#ff9aa0;background:#3a1d22}
+html[data-theme=dark] #contents .gError{background:#3a2c14;color:#ffd9a0}
+html[data-theme=dark] #contents .gStats{color:#c9d5e9}
+html[data-theme=dark] .gProgress{background:#1f2d47}
+html[data-theme=dark] #handle i{background:#3a4a66}
+html[data-theme=dark] #badge{background:#1c2c4b;color:#9db8ff;border-color:#ffffff40}
+html[data-theme=dark] #sheet .reading .cite{background:#1d2d4d;color:#9db8ff}
+html[data-theme=dark] #contents input{background:#0f1929;color:#e9effb}
+html[data-theme=dark] #toast{background:#e9effbe6;color:#0b1220}
+@media(max-width:760px){
+ html[data-theme=dark] #prompt{border-top-color:#253149}
+ html[data-theme=dark] body:has(#guideBar:not([data-kind=off])):not(.expanded) #examples .walkQuestion{background:#1c2c4b;border-color:#2c3b56;color:#9db8ff}
+}

@@ -2,9 +2,10 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>江岸听街 · 建筑导览地图</title><meta name="theme-color" content="#f6f9ff">
+<script>try{var th=localStorage.getItem('jiang.an.theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(th==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 <link rel="icon" href="brand.svg" type="image/svg+xml">
 <link href="street.css" rel="stylesheet"><link href="responsive.css" rel="stylesheet">
-<link href="stops.css" rel="stylesheet"><link href="companion.css" rel="stylesheet">
+<link href="stops.css" rel="stylesheet"><link href="companion.css" rel="stylesheet"><link href="theme.css" rel="stylesheet">
 <script src="catalog.js" defer></script><script src="guide.js" defer></script><script src="voice.js" defer></script>
 <script src="atlas.js" defer></script><script src="map.js" defer></script><script src="app.js" defer></script><script src="explore.js" defer></script>
 <script src="proximity.js" defer></script><script src="companion.js" defer></script>
@@ -55,6 +56,7 @@
   <button id="all" data-i="directory"><span data-t="建筑列表|Places"></span></button>
   <button id="saved" data-i="star"><span data-t="我的收藏|Saved"></span></button>
   <button id="archive" data-i="book"><span data-t="史料库|Sources"></span></button>
+  <button id="theme" data-i="moon"><span>深色</span></button>
   <button id="lang">EN</button>
  </nav>
  <button id="menu" class="floating" data-i="menu" data-a="更多功能|Menu"></button>

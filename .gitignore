@@ -8,3 +8,5 @@ verify/
 *.tmp
 *.local
 __pycache__/
+data/*.sqlite*
+data/*.db*

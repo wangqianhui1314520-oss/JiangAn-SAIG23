@@ -35,6 +35,24 @@ const pins=DATA.buildings.map(b=>b.stops);
 const list=DATA.buildings,dialog=one('dialog'),audio=one('audio'),field=$('q'),area=$('contents');
 let en=location.search.includes('lang=en')?1:0,idx=Math.max(0,list.findIndex(b=>b.id===location.hash.slice(1))),answer=null,question='',stamp=0,pending=null,isLive=false,night=false,V=null,speaking=false,listening=false,timer=null;
 const t=(z,e)=>en?e:z,bld=()=>list[idx],num=i=>String(i+1).padStart(2,'0'),notice=v=>$('notice').textContent=v;
+const themeKey='jiang.an.theme';let dark=document.documentElement.dataset.theme==='dark';
+function themeLabel(){
+ const b=$('theme');if(!b)return;const s=b.querySelector('span');
+ if(s)s.textContent=dark?t('浅色','Light'):t('深色','Dark');
+ const label=dark?t('切换到浅色主题','Switch to light theme'):t('切换到深色主题','Switch to dark theme');
+ b.title=label;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(dark));
+ icon(b,dark?'sun':'moon');
+ document.querySelector('meta[name=theme-color]')?.setAttribute('content',dark?'#0f172a':'#f6f9ff');
+}
+function syncMapStyle(){
+ const atlas=$('atlas');if(!atlas||!atlas.dataset.style)return;
+ const want=dark?'dark':'normal',cur=atlas.dataset.style;
+ if(cur===want)return;
+ if((dark&&cur==='normal')||(!dark&&cur==='dark'))document.querySelector('#styles [data-mode="'+want+'"]')?.click();
+}
+function applyTheme(){document.documentElement.dataset.theme=dark?'dark':'light';themeLabel();syncMapStyle()}
+$('theme').onclick=()=>{dark=!dark;try{localStorage.setItem(themeKey,dark?'dark':'light')}catch{};applyTheme()};
+applyTheme();addEventListener('DOMContentLoaded',syncMapStyle);
 const rows=()=>answer?.rows||bld().story;
 const iconText=(id,n,s)=>{$(id).textContent=s;icon($(id),n)};
 const aria=(id,s)=>{$(id).title=s;$(id).setAttribute('aria-label',s)};
@@ -106,7 +124,7 @@ function localize(){
  document.querySelectorAll('[data-t]').forEach(x=>x.textContent=x.dataset.t.split('|')[en]);
  document.querySelectorAll('[data-a]').forEach(x=>aria(x.id,x.dataset.a.split('|')[en]));
  text('lang',t('EN','中'));field.placeholder=t('问问这栋建筑…','Ask about this place…');
- aria('light',t(night?'切换日景':'切换夜景',night?'Day':'Dusk'));live();V?.labels(pins[idx].map(r=>r[en]))
+ aria('light',t(night?'切换日景':'切换夜景',night?'Day':'Dusk'));live();themeLabel();V?.labels(pins[idx].map(r=>r[en]))
 }
 function paint(){
  const n=answer?.spot,active=Number.isInteger(n)&&viewing;
