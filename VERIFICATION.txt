@@ -1,0 +1,187 @@
+江岸听街 · 第 7 版 | 核验报告（2026-12-18）
+https://jiangan-walk-3d.wangqianhui1314520.chatgpt.site/
+https://jiangan-walk-3d.wangqianhui1314520.chatgpt.site/?view=3d&stop=4#citi
+发布：succeeded
+原始源代码提交 a8bfc4200d4659ca2ea2c7bb91306c0587c713f4
+发布源代码提交 6534cdd4485021a657ab1c1dfad97e2ae2a8c801
+
+变更：public/index.html、explore.js 删去 #navigate 及 uri.amap.com，保留 OSM 街区底图；#spotMenu 打开讲解点和楼内知识库。router.mjs 的 MODEL 改为 deepseek-flash，/api/ask 与 /api/guide 使用 DeepSeek 官方接口、仅选有引文的记录。密钥由服务端 DEEPSEEK_API_KEY 提供，本机使用 DPAPI。
+模型名依据：https://api-docs.deepseek.com/zh-cn/updates/ （2026-12-14）
+data.json：buildings[].f 扩至 177 条中英对照史料；142 个引文定位，44 个 URL 目标，不等同独立史料数。每栋 buildings[].stops 有 6 个讲解点，对应六组模型坐标和六条不同史料。模型为外观讲解示意，非建筑测绘。
+东方汇理银行汉口支行：A55（2011 年市保记录）和 j1（2025 年省保）分开。同步更新该站中英文引导音频、文稿和引文。
+原始资料链接与核查位置：出处清单.md。回归题不替代导师现场 20 问。
+
+MODIFIED_FILE=D:\Vibe coding\SAIG\JiangAnDeep\江岸听街-DeepSeek版.zip
+DIFF_FILE=D:\Vibe coding\SAIG\JiangAnDeep\DIFF_FILE.patch
+VERIFICATION=D:\Vibe coding\SAIG\JiangAnDeep\VERIFICATION.txt
+ROLLBACK=D:\Vibe coding\SAIG\JiangAnDeep\ROLLBACK.sh
+baseline.zip SHA256=180374ED3885C38C91515E4682F3EFAA8F8604D8377621C8E6518A29DFDDFB05
+江岸听街-DeepSeek版.zip SHA256=74BB12C334EC74974FE95028DF3C4352EFBDDE564E0C9A488895884BA2C22731
+DIFF_FILE.patch SHA256=8896F4149BB0233E47B50C10324F94B6A9A79269F95C7038BBEB2DE69632C74C
+ROLLBACK.sh SHA256=65A88A5E913004339352487C31B0F217BA4160D7671620A06C75747688160276
+verify.py SHA256=3B4F62F88D45DCA21795F124432350DA975864C370787C3344FEF39D0CC24C00
+新版前后台截图.zip SHA256=987C62135F7F266F63646904012A30846DD55C43736533ACE717FA80D02FCF24
+
+复测目录：D:\Vibe coding\SAIG\JiangAnDeep
+环境：Python 3，Node.js v26.7.0，Git Bash。输入为参数和下列包，无 stdin。
+ROLLBACK.sh 用法：在此目录下，对单独解压的未编辑新版副本运行 bash ROLLBACK.sh 副本目录。校验补丁后反向应用，恢复源码及原有本地行为；不操作线上环境或密钥。verify.py 会在独立临时目录验证归档指纹、全量文件比对及自动化用例。
+
+输入：baseline.zip
+命令：python verify.py BASELINE
+输出：BASELINE kimi-k3.1-pro AMAP=1 FACTS=133 STOPS=30 PASS
+exit=0
+子命令与原始输出（全部返回 0）：
+node tools/check-map.cjs
+BUILDINGS=10 FACT_ROWS=133 LINK_TARGETS=27 REF_IDS=98
+BLIND=25/25
+TRANSFER=25/25
+SUGGESTIONS=60/60
+ARCHIVE_ZH=62/62
+ARCHIVE_EN=62/62
+BOUNDARIES=10/10
+CATALOG=OK PHOTOS=10 THUMBS=10 AUDIO=20
+MAP_POINTS=10 CUTOUTS=10 ROADS=2621 AREAS=2798 NAMES=775
+
+node tools/check-guide-api.mjs
+GUIDE_API_MOCK=20/20 CACHE=20/20 PRIVACY=OK REFS=OK SCHEMA=OK RATE=OK ASK=OK
+
+node tools/check-proximity.cjs
+PROXIMITY=OK PLACES=10 FIXES=76 NEIGHBOURS=OK HYSTERESIS=OK DWELL=OK QUALITY=OK RESET=OK
+
+输入：江岸听街-DeepSeek版.zip
+命令：python verify.py MODIFIED
+输出：MODIFIED deepseek-flash AMAP=0 FACTS=177 STOPS=60 PASS
+exit=0
+子命令与原始输出（全部返回 0）：
+node tools/check-map.cjs
+BUILDINGS=10 FACT_ROWS=177 LINK_TARGETS=44 REF_IDS=142
+BLIND=25/25
+TRANSFER=25/25
+SUGGESTIONS=100/100
+ARCHIVE_ZH=62/62
+ARCHIVE_EN=62/62
+BOUNDARIES=10/10
+ADDED_ZH=44/44
+ADDED_EN=44/44
+TIMELINE=13/13
+STOPS=60 UNIQUE_PER_BUILDING=6
+CATALOG=OK PHOTOS=10 THUMBS=10 AUDIO=20
+MAP_POINTS=10 CUTOUTS=10 ROADS=2621 AREAS=2798 NAMES=775
+
+node tools/check-guide-api.mjs
+GUIDE_API_MOCK=20/20 CACHE=20/20 PRIVACY=OK REFS=OK SCHEMA=OK RATE=OK ASK=OK
+
+node tools/check-proximity.cjs
+PROXIMITY=OK PLACES=10 FIXES=76 NEIGHBOURS=OK HYSTERESIS=OK DWELL=OK QUALITY=OK RESET=OK
+
+输入：江岸听街-DeepSeek版.zip（新解压副本） + ROLLBACK.sh + DIFF_FILE.patch，对比 baseline.zip
+命令：python verify.py ROLLBACK
+输出：ROLLBACK kimi-k3.1-pro AMAP=1 FACTS=133 STOPS=30 PASS
+exit=0
+子命令与原始输出（全部返回 0）：
+bash ROLLBACK.sh qa-fmd9elvs
+DIFF_FILE.patch: OK
+BUILDINGS=10 FACT_ROWS=133 LINK_TARGETS=27 REF_IDS=98
+BLIND=25/25
+TRANSFER=25/25
+SUGGESTIONS=60/60
+ARCHIVE_ZH=62/62
+ARCHIVE_EN=62/62
+BOUNDARIES=10/10
+CATALOG=OK PHOTOS=10 THUMBS=10 AUDIO=20
+MAP_POINTS=10 CUTOUTS=10 ROADS=2621 AREAS=2798 NAMES=775
+GUIDE_API_MOCK=20/20 CACHE=20/20 PRIVACY=OK REFS=OK SCHEMA=OK RATE=OK ASK=OK
+
+node tools/check-map.cjs
+BUILDINGS=10 FACT_ROWS=133 LINK_TARGETS=27 REF_IDS=98
+BLIND=25/25
+TRANSFER=25/25
+SUGGESTIONS=60/60
+ARCHIVE_ZH=62/62
+ARCHIVE_EN=62/62
+BOUNDARIES=10/10
+CATALOG=OK PHOTOS=10 THUMBS=10 AUDIO=20
+MAP_POINTS=10 CUTOUTS=10 ROADS=2621 AREAS=2798 NAMES=775
+
+node tools/check-guide-api.mjs
+GUIDE_API_MOCK=20/20 CACHE=20/20 PRIVACY=OK REFS=OK SCHEMA=OK RATE=OK ASK=OK
+
+node tools/check-proximity.cjs
+PROXIMITY=OK PLACES=10 FIXES=76 NEIGHBOURS=OK HYSTERESIS=OK DWELL=OK QUALITY=OK RESET=OK
+
+恢复结果：副本逐文件与原始归档一致，无新增文件。恢复原始模型配置、地图入口、133 个字段、30 处讲解点。旧版验证未调用旧模型。已发布站点和交付包保持在新版。
+
+浏览器测试（Chrome 无头模式，手机尺寸和桌面布局，定位使用模拟读数；不代表实地 GPS 路测）。以下命令在源码目录中执行，均为最终成功复测的标准输出。
+
+python -u tools/map-test.py http://127.0.0.1:8523/
+STOPS=6 RECORD_SEARCH=OK SOURCES=OK PREV_NEXT=OK
+desktop visible after fit 10
+SEARCH=3 BANKS / PICKS=10 / FAVORITE=OK / MAP-LAYERS=OK / PHOTO=OK / AUDIO=OK / 3D=OK / ERRORS=0
+STOPS=6 RECORD_SEARCH=OK SOURCES=OK PREV_NEXT=OK
+phone visible after fit 10
+SEARCH=3 BANKS / PICKS=10 / FAVORITE=OK / MAP-LAYERS=OK / PHOTO=OK / AUDIO=OK / 3D=OK / ERRORS=0
+exit=0
+
+python -u tools/tour.py http://127.0.0.1:8523/
+Home ready
+bagong pins=6 tracks=2 photo=ok glb=4954340
+shunfeng pins=6 tracks=2 photo=ok glb=1472028
+yuantai pins=6 tracks=2 photo=ok glb=3821564
+zhan pins=6 tracks=2 photo=ok glb=3512852
+august pins=6 tracks=2 photo=ok glb=2653020
+hsbc pins=6 tracks=2 photo=ok glb=2968468
+citi pins=6 tracks=2 photo=ok glb=3010984
+orient pins=6 tracks=2 photo=ok glb=2991700
+consulate pins=6 tracks=2 photo=ok glb=2684948
+dazhi pins=6 tracks=2 photo=ok glb=2948296
+10 distinct GLBs / 60 hotspots / 20 audio playbacks / 44 links / mobile layout / 0 page errors
+exit=0
+
+python -u tools/walk-edge.py http://127.0.0.1:8523/
+PERMISSION=OK FAR=OK WEAK=OK AMBIGUITY=OK STALE=OK TAP_RETRY=OK REPEAT=OK
+LOCAL_EXTRA=OK NEXT_LOCAL=OK DRAFT=OK STOP=OK DWELL=OK 3D=OK EN_DEMO=OK ERRORS=0
+exit=0
+
+python -u tools/online.py
+home 200 巴公房子 · 江岸听街
+map 10 DeepSeek V4.1 Flash
+WebGL 大智门火车站候车厅
+DEEPSEEK 200 {"model":"deepseek-flash","engine":"live","elapsed":597,"picks":[{"id":"dazhi","key":"tunnel","ref":"X2"}]}
+DeepSeek 已匹配 · 0.6 s 连接一、二站台的是一条长15.7米、宽2.35米的地道，用钢筋混凝土建造，表面做了水磨石。 X2
+PUBLIC: 10 pins and images, audio, search, model, hotspot, answer, reference OK
+exit=0
+
+python -u tools/check-walk.py https://jiangan-walk-3d.wangqianhui1314520.chatgpt.site/ --live
+page 200 geo_policy True
+start 随行 · 巴公房子 / 正在确认位置 · 1 米 []
+PUBLIC DEEPSEEK AI 选讲 · 建筑细节听加讲门柱上的小石子是水刷石工艺留下的。工匠趁砂浆初凝洗去表层浮浆，露出石粒；四根柱子花了七天。 B10
+arrived 随行 · 巴公房子 / 正在讲解 · 6 米 · AI 加讲 ['audio/welcome.mp3', 'audio/bagong-zh.mp3'] [{'id': 'bagong', 'theme': 'detail'}]
+MOBILE GPS_MOCK=OK PAUSE=OK DEMO=2/2 END=OK PAYLOAD=OK
+page 200 geo_policy True
+start 随行 · 巴公房子 / 正在确认位置 · 1 米 []
+arrived 随行 · 巴公房子 / 正在讲解 · 6 米 ['audio/welcome.mp3', 'audio/bagong-zh.mp3'] []
+DESKTOP GPS_MOCK=OK PAUSE=OK DEMO=2/2 END=OK PAYLOAD=OK
+exit=0
+
+已发布页面直达花旗银行第 4 点，检索“女儿墙”并提问“从街上看花旗银行屋顶，女儿墙上面的数字是多少？”：
+200 04 / 06　屋顶年份 想从楼上找出花旗大楼的年份，可以把目光移到平屋顶边缘。女儿墙正中有石塑数字“1921”。 i2
+i2 这段故事的依据
+i2 · “魏清记”营造建筑经典
+
+武汉市政协《武汉文史资料》· 王钢 / 2022年第4期
+
+i2　第62页 · 花旗银行大楼段，五楼平顶、女儿墙及石塑数字
+
+查看原文
+LIVE 200 {"model":"deepseek-flash","engine":"live","elapsed":411,"picks":[{"id":"citi","key":"parapet","ref":"i2"}]}
+ANSWER 想从楼上找出花旗大楼的年份，可以把目光移到平屋顶边缘。女儿墙正中有石塑数字“1921”。 i2
+MOBILE STOP LINK + RECORDS + SOURCES + NEW QA PASS
+exit=0
+
+其他公网 POST，实际模型响应：
+guide {"theme":"detail","id":"citi"} -> {"model":"deepseek-flash","engine":"live","elapsed":343,"picks":[{"id":"citi","key":"portico","ref":"i1"}]}
+ask {"question":"东方汇理银行旧址哪一年升为省级文保？","id":"orient"} -> {"model":"deepseek-flash","engine":"live","elapsed":412,"picks":[{"id":"orient","key":"level","ref":"j1"}]}
+ask {"question":"詹天佑在家最常说的口头禅是什么？","id":"zhan"} -> {"model":"deepseek-flash","engine":"live","elapsed":344,"picks":[]}
+ask {"question":"What is written on the parapet of the Citibank building?","id":"citi"} -> {"model":"deepseek-flash","engine":"live","elapsed":392,"picks":[{"id":"citi","key":"parapet","ref":"i2"}]}
+
+手机与后台实测截图：新版前后台截图.zip。定位截图使用浏览器模拟位置，管理后台为本地只读检测页。
