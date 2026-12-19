@@ -14,7 +14,7 @@
 | 🤖 AI 模型声明 | ✅ 已写明 | **DeepSeek V4.1 Flash**（服务端调用 `api.deepseek.com`，模型名 `deepseek-flash`），只发送建筑编号和主题；未配密钥时用本地字段匹配离线兜底 |
 | 🖥️ 前后端分离 | ✅ 达标 | 前端 `public/`（原生 JS + Three.js 3D）；后端 `server.cjs` / `router.mjs`（`/api/ask`、`/api/guide`、`/api/history`、`/api/status`） |
 | 🗄️ 数据库 | ✅ 达标（V7） | SQLite：Node 22 内置 `node:sqlite` → `data/jiangan.sqlite`，记录每次提问/导览的日志 |
-| 🎬 演示视频 | ⚠️ 无独立视频 | `现场演示.md`（5 分钟演示脚本）+ 在线体验地址 + `public/qr.png` 扫码即看 |
+| 🎬 演示视频 | ✅ 在库 | 仓库根目录 `23-江岸听街随行导览与3D讲解.mp4`；另配 `现场演示.md`（5 分钟演示脚本）+ 在线体验地址 + `public/qr.png` 扫码即看 |
 
 ## 二、项目亮点
 
@@ -38,6 +38,10 @@
 | `public/` | 前端：`index.html`、`app.js`、`theme.css`（主题）、`atlas.js` / `map.js` / `houses.js` / `catalog.js`（地图数据与渲染）、`guide.js` / `explore.js` / `grand.js`（导览与 3D）、`companion.*`（AI 随行）、`audio/` 20 段中英 mp3、`iso/` 等距渲染图、`photos/` 十栋实景、`thumb/` 缩略图、`qr.png` |
 | `tools/` | `atlas.py`（由 GeoJSON 生成地图）、`build.cjs`、`check-map.cjs` 等检查脚本、`map-test.py` / `tour.py` 浏览器测试、`online.py`、`live-qa.py`、`setup-key.ps1`（写 DeepSeek 密钥） |
 | `.openai/hosting.json` | 线上托管配置（serverless，无状态） |
+| `一页说明.md` | 一页速览：验收对应、自测结果、5 分钟演示与已知限制 |
+| `新版截图/` | 12 张关键截图：公网首页、线上六处、线上直达、线上知识库、线上新问答、3D 漫游、屋顶年份、手机实况、后台核查、深色 / 浅色主题（桌面 + 手机） |
+| `VERIFICATION.txt` | 本轮全部自测命令与原始输出（check-map / check-guide-api / tour / map-test / online 等） |
+| `23-江岸听街随行导览与3D讲解.mp4` | 演示视频（讲解成片） |
 
 ---
 
